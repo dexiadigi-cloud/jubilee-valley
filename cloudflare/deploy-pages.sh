@@ -12,7 +12,11 @@ trap 'rm -rf "$stage"' EXIT
 for f in Jubilee-Valley.html manifest.webmanifest sw.js icon-180.png icon-192.png icon-512.png; do
   cp "$root/$f" "$stage/$f"
 done
-cp "$here/pages/_headers" "$here/pages/index.html" "$stage/"
+cp "$here/pages/_headers" "$here/pages/"*.html "$stage/"
+# The licence and privacy files sit beside the game on the live site.
+for f in LICENSE LICENSE-ASSETS.md CREDITS.md PRIVACY.md; do
+  cp "$root/$f" "$stage/$f"
+done
 mkdir -p "$stage/shots"
 cp "$here/pages/shots/"*.jpg "$stage/shots/"
 mkdir -p "$stage/music"

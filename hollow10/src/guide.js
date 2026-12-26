@@ -5,6 +5,7 @@ import {site} from './places.js'
 import {rect,line,oval,icon} from './painter.js'
 import {txt} from './ui.js'
 import {ink,pine,mint,white,stone,rule,text,copy,arrow,action,gradient,surface,emblem} from './folio.js'
+import {textScale} from './access.js'
 const {sin,cos,min,max,PI}=Math
 export const count=f=>f.book.filter(Boolean).length
 export function fireData(){
@@ -161,7 +162,7 @@ function fieldPaper(layout,night){
  return cv
 }
 function centeredNote(c,text,x,y,width,size,color){
- c.font=size+'px Body'
+ c.font=(size*textScale())+'px Body,sans-serif'
  let line='',lines=[]
  for(let word of text.split(' ')){
   if(c.measureText(line+' '+word).width>width){lines.push(line);line=''}
@@ -316,7 +317,7 @@ function widePage(c,page,ctx,i,pick,visit,equip,fly,buddyHint){
  text(c,b.name,950,436,41,500,ink,'center')
  const where=site(b.site).name,when=night?'After 6 PM':'Any time'
  const label=where+'   ·   '+when
- c.font='22px Fat,sans-serif'
+ c.font=(22*textScale())+'px Fat,sans-serif'
  const width=min(440,c.measureText(label).width)
  emblem(c,b.site,932-width*.5,481,.39)
  text(c,label,973,482,22,440,pine,'center')

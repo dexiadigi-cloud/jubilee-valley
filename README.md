@@ -409,3 +409,13 @@ The work is split in two.
 Bible text and hymns, the ACE Music licence for the rendered tracks, and the
 font and Three.js licences. Copies published before 26 December 2026 were
 released under the MIT licence and stay under it.
+
+The live site also serves `LICENSE`, `LICENSE-ASSETS.md`, `CREDITS.md` and
+`PRIVACY.md` beside the game, plus a short bilingual guide for parents,
+teachers and church leaders: https://jubilee-valley.pages.dev/use.html.
+Every picture and music file carries the copyright notice in its file metadata
+(XMP for JPG, ID3 for MP3), written by `hollow10/tools/stamp_assets.py`. The
+build fails if a shipped picture or track has lost its stamp, or if
+`Jubilee-Valley.html` has lost its licence comment. `MUSIC-PROVENANCE.md`
+records how the ten tracks were made (locally on a Mac with ACE Music V1
+Flash, no account or plan).

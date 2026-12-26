@@ -942,3 +942,51 @@ need a guide to the fun things in the valley.
 - **Not claimed.** Bible text (BSB, KJV, RV1909) and the hymn tunes and words
   stay public domain. Three.js and the fonts keep their own licences. The ACE
   Music notes for the ten rendered tracks stay in `CREDITS.md`.
+
+## 26. Licence follow-through, accessibility finish and story-pack groundwork (26 December 2026)
+
+Owner chose items 2, 5, 11 and 12 of the ranked next-steps list.
+
+- **Live site carries the licence (item 2).** `cloudflare/deploy-pages.sh`
+  copies `LICENSE`, `LICENSE-ASSETS.md`, `CREDITS.md` and `PRIVACY.md` beside
+  the page and deploys every HTML file in `cloudflare/pages/`. New page
+  `cloudflare/pages/use.html` (“How you may use Jubilee Valley”, English and
+  Spanish) lists what is allowed (play, share the link or an unmodified copy,
+  show it in a home, church or classroom, print the game's pages for use with
+  the game), what is not (sell, share changes, reuse in another product or to
+  train AI, misuse the names), which licence covers what, and the contact
+  address. The landing page links to it from the For parents row, a new FAQ
+  entry (“Can I use it in my church or class?”) and the footer (which also
+  links the licence, credits and privacy files). `PRIVACY.md` is now linked
+  beside the game instead of on GitHub. The GitHub Support cache purge for old
+  commits is left for later, as the owner asked.
+- **Asset stamps and licence guard (item 5).** New
+  `hollow10/tools/stamp_assets.py` writes the copyright notice into the ten
+  MP3 files (ID3v2.3 title, artist, album, copyright, comment; audio data
+  untouched) and the 41 JPG pictures (one XMP APP1 block after the JFIF/Exif
+  headers; pixels untouched). It is idempotent. `hollow10/build.py` now fails
+  if `Jubilee-Valley.html` lacks the MIT and asset notices, or if any shipped
+  picture or track has no stamp. `CREDITS.md` now says the ten tracks were
+  made locally on a Mac with the ACE Music V1 Flash model, with no acemusic.ai
+  account or plan, so the web-site Free-plan limit does not apply. New
+  `MUSIC-PROVENANCE.md` records the facts and what to keep; no prompt log
+  exists.
+- **Accessibility finish (item 11).** With Large text on, the remaining
+  measuring code now scales with `textScale()` so labels wrap and centre at
+  the drawn size: `guide.js` (centered note, place/time label),
+  `sportPhone.js` (float button, catch name), `mobile.js` (stage info wrap,
+  story shelf title). Less motion now also stops decorative particles: the
+  catch sparkles in fishing (`sportPhone.js`), karaoke sparkles and falling
+  confetti (`karaoke.js`), Glow Putt win confetti (`golf.js`), Valley Freight
+  success spray (`freight.js`), the Story Hall screen confetti (`theater.js`),
+  hot spring petals and sparks (`spa.js`), cabin sparkles (`home.js`) and
+  forge sparks (`clock.js`). Choosing Less motion in Settings now also updates
+  the `jv-motion` body class at once (`options.js`). The co-op worker answered
+  HTTP 200 on 26 December 2026; the dashboard alert steps are written out in
+  `cloudflare/README.md` for the owner to click (there is no alert API).
+- **Story packs (item 12): groundwork only.** A local plan file
+  `STORY-PACKS.md` (kept out of the public repo, like `PLAN.md`) records how
+  a pack plugs in, what content each pack needs, charter-safe story ideas for
+  a first pack, and the open choices (verse master source, new clay-toy art,
+  price). No pack content is added yet: the 30 stories, 12 tour stops and 56
+  Bible references are unchanged.

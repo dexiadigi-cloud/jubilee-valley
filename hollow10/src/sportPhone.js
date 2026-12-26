@@ -4,6 +4,7 @@ import * as T from 'three'
 import {group,ball,cyl,gem,rod,bake,shadow} from './geo.js'
 import {rect,oval,line,poly,icon} from './painter.js'
 import {txt} from './ui.js'
+import {reduceMotion,textScale} from './access.js'
 const {min,max,cos,sin,PI}=Math
 const plum='#211c36',white='#fff8e6',yellow='#ffcf64',mint='#76e3c2',coral='#ff8075'
 
@@ -135,7 +136,7 @@ export function fishingPhone(ctx,scene,camera,water,site,state){
    rect(c,-w/2,-bh/2+7-k,w,bh,plum+'50',bh*.5)
    rect(c,-w/2,-bh/2,w,bh,color,bh*.5)
    const size=compact?34:40
-   if(float){c.font=size+'px Fat';floatIcon(c,-c.measureText(text).width/2-8,4,.9)}
+   if(float){c.font=(size*textScale())+'px Fat,sans-serif';floatIcon(c,-c.measureText(text).width/2-8,4,.9)}
    txt(c,text,float?23:0,1,size,plum)
    c.restore()
    tap(360-w/2,y-bh/2-8,w,bh+16,'Space')
@@ -148,7 +149,7 @@ export function fishingPhone(ctx,scene,camera,water,site,state){
    const [x,v]=point(prize.position)
    const k=min(1,H/1080)
    shade(c,H,H*.49,true)
-   for(let i=0;i<15;i++){
+   if(!reduceMotion())for(let i=0;i<15;i++){
     const a=i*2*PI/15+t*.22,r=10+5*cos(i*3+t*4)
     sparkle(c,x+293*k*cos(a),v+174*k*sin(a),r,i%2?white:yellow)
    }
@@ -160,7 +161,7 @@ export function fishingPhone(ctx,scene,camera,water,site,state){
    txt(c,label,0,2,34,plum)
    c.restore()
    const title=H*.685
-   c.font='54px Fat';const fs=min(54,54*638/max(1,c.measureText(f.name).width))
+   c.font=(54*textScale())+'px Fat,sans-serif';const fs=min(54,54*638/max(1,c.measureText(f.name).width))
    txt(c,f.name,360,title,fs,white)
    const lineY=title+(compact?51:69)
    txt(c,f.rarity+'     •     '+cm+' cm',396,lineY,31,mint,'right')

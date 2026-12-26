@@ -2,6 +2,7 @@ import * as T from 'three'
 import {group,box,cyl,rod,gem,ball,ring,bake,shadow,lights} from './geo.js'
 import {actor} from './actors.js'
 import {txt,panel} from './ui.js'
+import {reduceMotion} from './access.js'
 
 // Each column exchanges adjacent lanes. 'B' contains two independent points.
 // Matching digits share the same mechanical lever in the later yards.
@@ -358,6 +359,7 @@ export function create(ctx){
   ;[523,659,784,1046].forEach((f,i)=>ringBell(f,i*.085))
  }
  function spray(x,y,i){
+  if(reduceMotion())return
   for(let j=0;j<21;j++)particles.push({x,y,vx:Math.cos(j*2.4)*(70+j*6),vy:-60-(j*47%175),life:1,color:[cream,gold,colors[i]][j%3]})
  }
  function needsHint(){return failures>=2||flips>=yard.par+5}

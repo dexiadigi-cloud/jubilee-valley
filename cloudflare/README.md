@@ -70,10 +70,16 @@ JV_URL=http://127.0.0.1:8891/Jubilee-Valley.html JVQA_OUT=/tmp/jvqa-play node to
     failure. Joining an open room still works.
   - The guard counts new rooms only. It is a cushion, not a measurement of the
     account's requests or duration.
-- **Real alerts must be set in the Cloudflare dashboard by the owner**
-  (Notifications / billing alerts for Workers requests and duration, or the
-  Workers metrics page). There is no alert API used here, and this repo does
-  not create or change dashboard settings.
+- **Real alerts must be set in the Cloudflare dashboard by the owner.** The
+  worker was live on 26 December 2026 (`https://jubilee-valley-coop.dexiadigi.workers.dev`
+  answered HTTP 200). There is no alert API used here, and this repo does not
+  create or change dashboard settings. To set the alerts: open
+  https://dash.cloudflare.com, pick the account, open **Notifications** (the
+  bell), choose **Add**, and pick the Workers usage / billing alert for
+  requests and duration; send it to your email. Menu names can change. The
+  **Workers & Pages** page for `jubilee-valley-coop` also shows requests,
+  errors and duration under its metrics tab. Check the alert once after a busy
+  day.
 - The local Node server (`coop-server/server.mjs`) mirrors the guard in memory
   with the same 80% busy notice. Its cap defaults to 5000 rooms a day; set
   `COOP_DAILY_CAP=3` (for example) to try the busy notice or the pause.

@@ -72,7 +72,7 @@ export function changeSetting(ctx,row,dir){
   setTimeout(()=>location.reload(),450)
  }else if(row===2){
   setSetting('motion',setting('motion')==='reduce'?'auto':'reduce')
-  ctx.save?.();ctx.tone?.(560,.07,'sine',.04)
+  applyBody();ctx.save?.();ctx.tone?.(560,.07,'sine',.04)
   ctx.toast?.(setting('motion')==='reduce'?'Motion: Less motion.':'Motion: Normal.')
  }else if(row===3){
   if(!s.faith)s.faith={readAloud:false}

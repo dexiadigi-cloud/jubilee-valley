@@ -1,6 +1,6 @@
 // Jubilee Valley offline cache. build.py fills in the page hash and the list
 // of picture files (art/<key>.jpg).
-const HASH='48688e23bf'
+const HASH='3f90c236a3'
 const CACHE='jubilee-valley-'+HASH
 const ART_FILES=['art/fest-advent.jpg','art/fest-choir.jpg','art/fest-christmas.jpg','art/fest-easter.jpg','art/fest-harvest.jpg','art/scene-invitation.jpg','art/scene-letter.jpg','art/scene-loaf.jpg','art/scene-paid.jpg','art/scene-redline.jpg','art/scene-thanks.jpg','art/story-ark.jpg','art/story-builders.jpg','art/story-coin.jpg','art/story-commission.jpg','art/story-cross.jpg','art/story-elijah.jpg','art/story-fish.jpg','art/story-five.jpg','art/story-jericho.jpg','art/story-lamb.jpg','art/story-lion.jpg','art/story-mustard.jpg','art/story-new.jpg','art/story-peter.jpg','art/story-prodigal.jpg','art/story-samaritan.jpg','art/story-samuel.jpg','art/story-sea.jpg','art/story-servant.jpg','art/story-shipwreck.jpg','art/story-staff.jpg','art/story-stars.jpg','art/story-stone.jpg','art/story-storm.jpg','art/story-sun.jpg','art/story-supper.jpg','art/story-tomb.jpg','art/story-tree.jpg','art/story-vineyard.jpg','art/story-zacchaeus.jpg']
 const FILES=['Jubilee-Valley.html','manifest.webmanifest','icon-192.png','icon-512.png',

@@ -6,6 +6,7 @@ import {dress} from './fashion.js'
 import {petModel} from './rescue.js'
 import {panel,txt} from './ui.js'
 import {rect,oval,button,cream,ink,gold,teal} from './painter.js'
+import {reduceMotion} from './access.js'
 const {PI,sin,cos,max,min,abs}=Math, tau=2*PI
 const brass=0xf7b447,mahogany=0x7b3843,wine=0x9f1635,red=0xd42340,blue=0x2a2046
 function scenery(scene,live){
@@ -150,7 +151,7 @@ export function create(ctx){
   })
   pet.tick(t,.71);pet.position.y=.154*bounce;pet.rotation.y=.24+sin(beat)*.378
   confetti.forEach((m,i)=>{
-   m.visible=live||solo||cue>0
+   m.visible=(live||solo||cue>0)&&!reduceMotion()
    m.position.set(6.272*cos(i*2.472)+.447*sin(t*1.71+i),6.4-((i*7.55+t*(1.41+i%5*.21))%6.47),-3.046+(i*7.717%5.574))
    m.rotation.set(t*3.71+i,t+i,t*2.3+i)
   })

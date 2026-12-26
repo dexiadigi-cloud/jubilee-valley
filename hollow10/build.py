@@ -12,6 +12,19 @@ art=sorted(Path('assets/art').glob('*.jpg'))
 easy=base64.b64encode(Path('assets/atkinson-hyperlegible.woff2').read_bytes()).decode()
 game=re.sub('</script',r'<\\/script',Path('game.js').read_text(encoding='utf-8'),flags=re.I)
 html=Path('template.html').read_text(encoding='utf-8').replace('%FONTS%',fonts).replace('%EASY%',easy).replace('%ART%',json.dumps([f.stem for f in art],separators=(',',':'))).replace('%CODE%',game)
+# Licence guard: the built page must carry the MIT code notice and the asset
+# notice. Each shipped picture and track must carry the copyright stamp.
+notice=['Copyright (c) 2026 Jeremiah Lee','Copyright (c) 2026 bonejohnson8','Permission is hereby granted, free of charge','all rights reserved','LICENSE-ASSETS.md']
+missing=[n for n in notice if n not in html]
+if missing:
+ raise SystemExit('Licence check failed: Jubilee-Valley.html is missing '+', '.join(missing))
+mark=('Jeremiah Lee'.encode('utf-8'),'Jeremiah Lee'.encode('utf-16-le'),'Jeremiah Lee'.encode('utf-16-be'))
+music=sorted(Path('assets/music').glob('*.mp3'))
+for f in art+music:
+ data=f.read_bytes()
+ if not any(m in data for m in mark):
+  raise SystemExit(f'Licence check failed: {f} has no copyright stamp. Run python3 tools/stamp_assets.py')
+print('Licence notices OK (built page and', len(art), 'pictures,', len(music), 'tracks)')
 output=Path('../Jubilee-Valley.html')
 temp=output.with_suffix('.tmp')
 temp.write_text(html,encoding='utf-8')
@@ -19,7 +32,6 @@ temp.replace(output)
 # Offline app files sit beside the page so the browser can install it.
 # The cache hash covers the page, the rendered music and the pictures, so a
 # new file replaces the old cache.
-music=sorted(Path('assets/music').glob('*.mp3'))
 digest=hashlib.sha256(html.encode('utf-8')+b''.join(f.read_bytes() for f in music)+b''.join(f.read_bytes() for f in art)).hexdigest()[:10]
 outdir=output.parent
 src=Path('pwa/jubilee')

@@ -137,6 +137,11 @@ arrangements in `src/music.js`, the story and lesson text, and the Spanish text
 in `src/es.json`. `../CREDITS.md` names the original author, the removed
 pieces, the Bible translation, the music notes and the font and Three.js
 licences. `assets/` holds the font licence files and the Three.js licence.
+`tools/stamp_assets.py` writes the copyright notice into every shipped
+picture (XMP) and track (ID3); `build.py` fails if a notice is missing from
+the page or from any shipped file. `../MUSIC-PROVENANCE.md` records how the
+ten tracks were made (locally on a Mac with ACE Music V1 Flash, no account or
+plan).
 
 ## Notes on the older tests
 

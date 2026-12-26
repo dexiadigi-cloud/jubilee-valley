@@ -4,6 +4,7 @@ import {group,box,ball,cyl,rod,ring,shadow,bake,label,lights} from './geo.js'
 import {actor,head} from './actors.js'
 import {txt,panel} from './ui.js'
 import {liveScore} from './music.js'
+import {reduceMotion} from './access.js'
 
 const ink='#43243a', gold='#ffce4a', cream='#fff3ce', red='#ea5462', mint='#77fcd3'
 const {sin,cos,min,max,PI,abs}=Math
@@ -252,7 +253,7 @@ export function create(ctx){
     txt(c,'It’s Over',640,539,38,ink)
     for(const side of [-1,1]) {
       note(c,640+side*132,539,18,side>0?gold:mint)
-      sparkle(c,640+side*169,535,9,red)
+      if(!reduceMotion())sparkle(c,640+side*169,535,9,red)
     }
     txt(c,'Press '+(ctx.touch?'the action button':'Space')+' when a note reaches the gold ring.',640,579,25,ink,'center','Body')
     panel(c,464,608,352,56,'#258571',ink,28,4)
@@ -291,7 +292,7 @@ export function create(ctx){
     c.restore()
     if(life){
       const good=streak>0
-      if(good)for(let k=0;k<8;k++){
+      if(good&&!reduceMotion())for(let k=0;k<8;k++){
         const a=k*PI*.25, dist=46+48*(1-life)
         sparkle(c,x+dist*cos(a),y+dist*sin(a),10*life,k%2?mint:gold)
       }
@@ -313,7 +314,7 @@ export function create(ctx){
     txt(c,ctx.touch?'Tap on the beat':'Space  •  Sing on the beat',640,690,23,cream,'center','Body',6,ink)
   }
   function draw(c){
-    if((mode==='play'&&streak>=6)||(mode==='done'&&pct()>=75)){
+    if(!reduceMotion()&&((mode==='play'&&streak>=6)||(mode==='done'&&pct()>=75))){
       for(let j=0;j<34;j++){
         const sx=(j*373.71)%1260+15,sy=((clock*(83+8*(j%9))+j*381)%577)-20
         const x=sx+sin(j*9+clock*3)*22

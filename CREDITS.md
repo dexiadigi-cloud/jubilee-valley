@@ -27,7 +27,12 @@ You may play the game, share the link or an unmodified copy for free, and show
 it in a home, church or classroom. You may not sell it, change the art, music,
 story or text and share the change, or reuse them in another game, product or
 service, or to train AI systems. Write to dexiadigi@gmail.com for any other
-use.
+use. A short guide for parents, teachers and church leaders is live at
+https://jubilee-valley.pages.dev/use.html.
+
+Every picture and music file also carries the notice in its file metadata
+(XMP in the JPG pictures, ID3 tags in the MP3 tracks), written by
+`hollow10/tools/stamp_assets.py`.
 
 Copies of Jubilee Valley published before 26 December 2026 were released under
 the MIT licence (all files). Those copies stay under the MIT licence.
@@ -92,17 +97,18 @@ The game plays music two ways.
   Audio: the 17 slot instrumentals, the Porch Sing band, the race, pinball
   and karaoke beats, and the eight hymn records below. The game synthesises
   every note, so the only audio files it ships are the ten rendered tracks.
-  The rendered tracks were made with the ACE Music V1 Flash model
-  (acemusic.ai, released 11 December 2026) in December 2026. Its community
+  The rendered tracks were made locally on a Mac with the ACE Music V1 Flash
+  model (released 11 December 2026) in December 2026. There is no acemusic.ai
+  account or plan, and no track was made on the acemusic.ai web site, so the
+  Free-plan limit for web-site songs does not apply. The model's community
   licence allows commercial use and claims no rights in the output songs.
   Two conditions apply to the model: once your annual revenue passes USD
   500,000 you must tell TimeDomain within 30 days and get a separate licence
   after 90 days, and offering the model itself as a music-making service
   needs a separate licence (music made inside a game is exempt). Labeling
-  the tracks as AI-generated is encouraged but not required. If a track was
-  instead made on the acemusic.ai web site with ACE Music v1 or v1.1 Preview
-  on a Free plan, that song is for personal, non-commercial use only; check
-  before a paid release.
+  the tracks as AI-generated is encouraged but not required. See
+  `MUSIC-PROVENANCE.md`. Each MP3 also carries the copyright notice in its
+  ID3 tags, and each picture in `art/` carries it in an XMP metadata block.
 
 All eight records are public-domain hymn tunes, arranged for this game:
 

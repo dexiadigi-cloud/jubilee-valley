@@ -5,6 +5,7 @@ import {newFriend} from './newfolk.js'
 import {duck} from './fashion.js'
 import {group,bake,ball,cyl,gem,box,ring,rod,lights,shadow} from './geo.js'
 import {txt,panel} from './ui.js'
+import {reduceMotion} from './access.js'
 
 const {PI,sin,cos,max,min,exp,hypot}=Math, tau=2*PI
 const ink=0x382336,wood=0x894531,cedar=0xc5733e,bamboo=0xe99a54,red=0xbb3743,
@@ -351,12 +352,17 @@ export function create(ctx){
    q.dot.scale.set(1.017+f*.415,.612+f*1.86,1)
    q.dot.material.opacity= .283*sin(f*PI)
   }
+  const calm=reduceMotion()
   for(let [i,q] of petals.entries()){
+   q.a.visible=!calm
+   if(calm)continue
    let f=(t*.139+i*.165)%1
    q.a.position.set(q.x+.619*sin(f*5.2+i),.303+4.35*max(0,1-1.19*f),q.z+.209*cos(f*4.927+i))
    q.a.rotation.set(cos(f*PI*2),i+f*PI,sin(f*PI*4))
   }
   for(let [i,q] of sparks.entries()){
+   q.a.visible=!calm
+   if(calm)continue
    q.a.position.set(q.x+.392*sin(i+t*.704),q.y+.214*cos(.8*t+i),q.z+.426*sin(.93*t-i))
    q.a.scale.setScalar(.032*max(0,sin(1.751*t+i)))
   }

@@ -5,6 +5,7 @@ import {txt} from './ui.js'
 import {rect,oval,line} from './painter.js'
 import {shade} from './touchart.js'
 import {milk,ink,jade,gold,mist,glass,slate,control,top,stars} from './cabinetHud.js'
+import {reduceMotion} from './access.js'
 
 // x and z are measured from the centre of the felt. All moving gates ride in slots.
 const {sin,cos,sqrt,hypot,atan2,abs,min,max,PI}=Math
@@ -549,7 +550,7 @@ export function create(ctx){
   }else if(win||mode==='limit'||mode==='splash'){
    const n=strokes-h.par,wet=mode==='splash',x=W/2
    const y=phone?H-deck*.58:595
-   if(win)confetti(c)
+   if(win&&!reduceMotion())confetti(c)
    const msg=wet?'Splash!':!win?'Shot limit':strokes===1?'Hole in one!':n<=-2?'Eagle!':n===-1?'Birdie!':!n?'Par!':'In the cup!'
    slate(c,x-293,y-79,586,158,glass,36)
    txt(c,msg,x,y-25,56+6*Math.exp(-age*4)*sin(age*26),wet?aqua:gold)

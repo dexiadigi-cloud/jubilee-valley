@@ -8,6 +8,7 @@ import {defaultHair} from './fashion.js'
 import {model as projectorModel} from './smith.js'
 import {panel,txt} from './ui.js'
 import {roomLayout,showroom} from './cabinPhone.js'
+import {reduceMotion} from './access.js'
 const {PI,sin,cos}=Math
 const coffee=0x5a3034,wood=0x9d5030,walnut=0x773b30,oak=0xc8763e,maple=0xe99b58,
       cream=0xffecb5,pearl=0xfff4d3,teal=0x268780,green=0x56833f,gold=0xffbb37,honey=0xefaf32,
@@ -704,15 +705,15 @@ export function create(ctx){
    if(touch)arrow(c,866,666,1)
    else txt(c,'C',865,666,25,ink)
    txt(c,'Story room',976,666,28,lit?ink:milk)
-   if(lit)sparkle(c,lens.x+30,lens.y-44,12+3*sin(ctx.time*5))
+   if(lit&&!reduceMotion())sparkle(c,lens.x+30,lens.y-44,12+3*sin(ctx.time*5))
   }
-  if(spark>0)for(let i=0;i<14;i++){
+  if(spark>0&&!reduceMotion())for(let i=0;i<14;i++){
    let a=i*2.394,r=142-78*spark
    sparkle(c,431+cos(a)*r,393+sin(a)*r-55*(1-spark),spark*14)
   }
   if(sleep){
    c.save();c.globalAlpha=Math.min(1,sleep*2.5);c.fillStyle='#23344e';c.fillRect(0,0,1280,720)
-   for(let i=0;i<28;i++)sparkle(c,(i*441)%1278,(i*151)%718,5+3*sin(i+sleep*5))
+   if(!reduceMotion())for(let i=0;i<28;i++)sparkle(c,(i*441)%1278,(i*151)%718,5+3*sin(i+sleep*5))
    txt(c,'Sweet dreams',640,346,68,milk,'center','Fat',8,ink)
    txt(c,'Day '+(state.day+1)+'   •   8 AM',640,417,34,butter)
    c.restore()

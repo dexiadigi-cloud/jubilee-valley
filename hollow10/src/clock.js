@@ -4,6 +4,7 @@ import {arrive} from './lasttrain.js'
 import {actor} from './actors.js'
 import {panel,txt} from './ui.js'
 import {rect,oval,button,wrap,poly,cream,gold,ink,green,teal} from './painter.js'
+import {reduceMotion} from './access.js'
 const {sin,cos,PI,min,max,abs}=Math
 const iron=0x342a46,brass=0xe99845,wood=0x90463a,ivory=0xffe8ab
 function checks(s){return [s.golf.holes>0,s.pinball.hits>=20,s.freight.solved>0,!!s.flags.timecard,s.coal>=6]}
@@ -194,7 +195,7 @@ export function create(ctx){
  bake(oven)
  let firelight=new T.PointLight(0xff5d22,8,6);scene.add(firelight);firelight.position.set(x,2.74,1.91)
  const flames=Array.from({length:14},(_,j)=>gem(scene,x+sin(j*4)*1.697,2.39,.625,.44,1,.36,new T.MeshBasicMaterial({color:j%3?0xff822b:0xffeb70})))
- for(let i=0;i<21;i++)sparks.push(gem(scene,0,0,0,.057,.13,.054,i%2?0xfffb88:0xff9e21))
+ if(!reduceMotion())for(let i=0;i<21;i++)sparks.push(gem(scene,0,0,0,.057,.13,.054,i%2?0xfffb88:0xff9e21))
  for(let i=0;i<3;i++){
   let g=group(scene,x,3.89,1.86)
   if(!i){

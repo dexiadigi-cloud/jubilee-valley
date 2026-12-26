@@ -2,6 +2,7 @@
 // registered together in logical pixels, independent of the render resolution.
 import {txt} from './ui.js'
 import {rect,oval,line,icon,wrap,speechStrip} from './painter.js'
+import {textScale} from './access.js'
 import {caption} from './voice.js'
 import {phoneMenu,fullMenu} from './pocket.js'
 import {porch,roam,bag,toast} from './roam.js'
@@ -303,7 +304,7 @@ export function handheld(ctx,renderer,autoWidth,canvas,pointers,hit,reset){
       const lines= t.length>34?2:1
       const sz=min(34,max(25,avail*.177))
       const arr=[],words=t.split(' ')
-      c.font=sz+'px Body'
+      c.font=(sz*textScale())+'px Body,sans-serif'
       let row=''
       for(const a of words){if(c.measureText(row+' '+a).width>566){arr.push(row);row=''}row+=row?' '+a:a}
       if(row)arr.push(row)
@@ -378,7 +379,7 @@ function showtime(c,ctx,top,H,pill,tap,round){
    const i=pg*10+k,x=22+(k%cols)*cw,y=gy+Math.floor(k/cols)*gh,w=cw-12
    rect(c,x,y+3,w,gh-10,'#2e2140',16,'#7f6a8f',2)
    txt(c,String(i+1).padStart(2,'0'),x+14,y+gh*.34,min(16,gh*.19),'#d7b7d6','left','Body')
-   c.font='24px Fat,sans-serif'
+   c.font=(24*textScale())+'px Fat,sans-serif'
    const avail=w-64,sz=Math.min(24,Math.max(13,Math.floor(24*avail/c.measureText(d.title).width)))
    txt(c,d.title,x+48,y+gh*.34,sz,paper,'left','Fat')
    txt(c,d.ref,x+48,y+gh*.63,min(19,gh*.23),'#c3a9c9','left','Body')
