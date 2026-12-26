@@ -1,0 +1,8 @@
+game.ctx.start();for(let i=0;i<4;i++)game.step(.033);game.ctx.close();for(let i=0;i<4;i++)game.step(.033)
+(()=>{window.__pad={id:'Xbox 360 Controller',index:0,connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,'getGamepads',{value:()=>[window.__pad],configurable:true});window.__tap=(i,n=1)=>{const b=window.__pad.buttons[i];for(let k=0;k<n;k++){b.pressed=true;b.value=1;game.step(.033);b.pressed=false;b.value=0;game.step(.033)}};window.__tap(0);return {padActive:game.ctx.padActive}})()
+(()=>{__tap(3);return {modal:game.ctx.modal?.name||null,i:game.ctx.modal?.i}})()
+(()=>{const target=game.sites.findIndex(s=>s.id==='cinema');let n=0;while(game.ctx.modal?.i!==target&&n<60){__tap(15);n++}return {target,at:game.ctx.modal?.i,n,id:game.sites[game.ctx.modal?.i]?.id}})()
+(()=>{__tap(0);for(let i=0;i<6;i++)game.step(.033);return {modal:game.ctx.modal?.name||null,near:game.world.near?.id||null,x:+game.s.x.toFixed(1),z:+game.s.z.toFixed(1)}})()
+(()=>{__tap(0);for(let i=0;i<45;i++)game.step(.033);return {mode:game.mode,smode:game.stage?.mode}})()
+(()=>{const before={i:game.stage?.index,sel:game.stage?.sel};__tap(15);__tap(0);for(let i=0;i<8;i++)game.step(.033);return {before,after:{mode:game.stage?.mode,i:game.stage?.index,sel:game.stage?.sel}}})()
+(()=>{__tap(1);for(let i=0;i<8;i++)game.step(.033);return {mode:game.mode}})()

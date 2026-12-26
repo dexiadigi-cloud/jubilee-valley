@@ -1,0 +1,8 @@
+game.ctx.start();for(let i=0;i<4;i++)game.step(.033);game.ctx.close();for(let i=0;i<4;i++)game.step(.033)
+(()=>{window.__pad={id:'Xbox 360 Controller',index:0,connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,'getGamepads',{value:()=>[window.__pad],configurable:true});window.__tap=(i,n=1)=>{const b=window.__pad.buttons[i];for(let k=0;k<n;k++){b.pressed=true;b.value=1;game.step(.033);b.pressed=false;b.value=0;game.step(.033)}};window.__tap(0);return {padActive:game.ctx.padActive}})()
+(()=>{__tap(8);return {modal:game.ctx.modal?.name||null}})()
+(()=>{__tap(0);for(let i=0;i<10;i++)game.step(.033);const a={modal:game.ctx.modal?.name||null,mode:game.mode};if(game.stage){game.ctx.exit();for(let i=0;i<8;i++)game.step(.033)}return a})()
+(()=>{while(game.ctx.modal)game.ctx.close();for(let i=0;i<4;i++)game.step(.033);__tap(4);return {modal:game.ctx.modal?.name||null}})()
+(()=>{__tap(3);for(let i=0;i<10;i++)game.step(.033);const a={modal:game.ctx.modal?.name||null,mode:game.mode};if(game.stage){game.ctx.exit();for(let i=0;i<8;i++)game.step(.033)}return a})()
+(()=>{while(game.ctx.modal)game.ctx.close();for(let i=0;i<4;i++)game.step(.033);__tap(11);return {modal:game.ctx.modal?.name||null}})()
+(()=>{__tap(0);for(let i=0;i<10;i++)game.step(.033);const a={modal:game.ctx.modal?.name||null,mode:game.mode};if(game.stage){game.ctx.exit();for(let i=0;i<8;i++)game.step(.033)}return a})()

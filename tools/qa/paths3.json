@@ -1,0 +1,197 @@
+{
+ "surface": {
+  "cells": 162519,
+  "sites": {
+   "home": {
+    "warp": true,
+    "near": 0
+   },
+   "shop": {
+    "warp": true,
+    "near": 0
+   },
+   "mine": {
+    "warp": true,
+    "near": 0
+   },
+   "fish": {
+    "warp": true,
+    "near": 0
+   },
+   "race": {
+    "warp": true,
+    "near": 0
+   },
+   "bowl": {
+    "warp": true,
+    "near": 0
+   },
+   "museum": {
+    "warp": true,
+    "near": 0
+   },
+   "station": {
+    "warp": true,
+    "near": 0
+   },
+   "coast": {
+    "warp": true,
+    "near": 0
+   },
+   "deep": {
+    "warp": true,
+    "near": 0
+   },
+   "forest": {
+    "warp": true,
+    "near": 0
+   },
+   "farm": {
+    "warp": true,
+    "near": 0
+   },
+   "grove": {
+    "warp": true,
+    "near": 0
+   },
+   "fair": {
+    "warp": true,
+    "near": 0
+   },
+   "light": {
+    "warp": true,
+    "near": 0
+   },
+   "union": {
+    "warp": true,
+    "near": 0
+   },
+   "diner": {
+    "warp": true,
+    "near": 0
+   },
+   "cart": {
+    "warp": true,
+    "near": 0
+   },
+   "hall": {
+    "warp": true,
+    "near": 0
+   },
+   "market": {
+    "warp": true,
+    "near": 0
+   },
+   "lodge": {
+    "warp": true,
+    "near": 0
+   },
+   "falls": {
+    "warp": true,
+    "near": 0
+   },
+   "wheel": {
+    "warp": true,
+    "near": 0
+   }
+  }
+ },
+ "lower": {
+  "cells": 45189,
+  "sites": {
+   "clock": {
+    "warp": true,
+    "near": 0
+   },
+   "rescue": {
+    "warp": true,
+    "near": 0
+   },
+   "golf": {
+    "warp": true,
+    "near": 0
+   },
+   "pinball": {
+    "warp": true,
+    "near": 0
+   },
+   "freight": {
+    "warp": true,
+    "near": 0
+   },
+   "foundry": {
+    "warp": true,
+    "near": 0
+   },
+   "stage": {
+    "warp": true,
+    "near": 0
+   },
+   "lift": {
+    "warp": true,
+    "near": 0
+   }
+  }
+ },
+ "square": {
+  "cells": 9504,
+  "sites": {
+   "cinema": {
+    "warp": true,
+    "near": 0
+   },
+   "smith": {
+    "warp": true,
+    "near": 0
+   },
+   "popcorn": {
+    "warp": true,
+    "near": 0
+   }
+  }
+ },
+ "ridge": {
+  "cells": 20994,
+  "sites": {
+   "radio": {
+    "warp": true,
+    "near": 0
+   },
+   "vinyl": {
+    "warp": true,
+    "near": 0
+   },
+   "tram": {
+    "warp": true,
+    "near": 0
+   },
+   "glide": {
+    "warp": true,
+    "near": 0
+   },
+   "stars": {
+    "warp": true,
+    "near": 0
+   }
+  }
+ },
+ "springsFront": [
+  [
+   "-1.4: .........................................................................",
+   true
+  ],
+  [
+   "-1.1: .........................................................................",
+   true
+  ],
+  [
+   "-0.8: ######################...................................................",
+   false
+  ],
+  [
+   "-0.5: ######################...................................................",
+   false
+  ]
+ ],
+ "bad": []
+}

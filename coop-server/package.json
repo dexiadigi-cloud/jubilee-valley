@@ -1,0 +1,13 @@
+{
+  "name": "coop-valley-server",
+  "version": "0.1.0",
+  "description": "Local room server for the Co-op Valley proof (Jubilee Valley)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Jubilee Valley</title>
+<!--
+Jubilee Valley — https://jubilee-valley.pages.dev
+Copyright (c) 2026 Jeremiah Lee — Dexia Digi (Jubilee Valley)
+Code built on Smoove Hollow, Copyright (c) 2026 bonejohnson8
+(https://github.com/bonejohnson8/smoove-hollow)
+
+The code in this file is under the MIT License. The MIT notice is below.
+The art, music, story and lesson text, names, logo and icons in this file are
+under the asset licence: all rights reserved. You may play the game, share the
+link or an unmodified copy for free, and show it in a home, church or
+classroom. You may not sell it, change the art, music, story or text and share
+the change, or reuse them in another product or to train AI systems.
+Full terms: LICENSE and LICENSE-ASSETS.md at
+https://github.com/dexiadigi-cloud/jubilee-valley
+Bible text is public domain. Three.js and the fonts keep their own licences
+(see CREDITS.md).
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2328524d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23ffd258'/%3E%3Cpath d='M32 10v8M32 46v8M10 32h8M46 32h8' stroke='%23ffd258' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#203b3a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jubilee Valley">
+<style>
+%FONTS%
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
+body{margin:0;background:#14202a;color:#fff1d0;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;font:20px Body,sans-serif}
+main{background:#28524d;position:relative;z-index:1;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);aspect-ratio:16/9;overflow:hidden;isolation:isolate}
+canvas,#loading{position:absolute;inset:0;width:100%;height:100%;display:block}
+#loading{position:fixed;display:grid;place-content:center;justify-items:center;text-align:center;z-index:9;color:#fff8e5;
+ background:radial-gradient(ellipse at 50% 39%,#423471 0,#231e49 37%,#100f24 100%);isolation:isolate}
+#loading svg{width:clamp(84px,21vmin,154px);margin-bottom:clamp(8px,2.1vmin,18px);overflow:visible;animation:float 2.3s ease-in-out infinite}
+#loading:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center 41%,#ff955121,transparent 28%);z-index:-1}
+#loading b{color:#ffe9aa;font:clamp(32px,10.4vmin,70px)/1.12 Title,system-ui,sans-serif;text-shadow:0 .055em 0 #9f4d37}
+#loading span{margin-top:7px;font:clamp(15px,3.3vmin,20px)/1.4 Body,system-ui,sans-serif;max-width:min(88vw,430px);text-wrap:balance;overflow-wrap:anywhere}
+#loading a{display:none}
+#loading.error a{display:block;margin-top:16px;color:#272336;text-decoration:none;background:linear-gradient(#ffe396,#ffc358);padding:12px 34px;border-radius:25px;font:19px Fat,system-ui,sans-serif;touch-action:manipulation}
+#loading.error svg{animation:none}
+#loading.error{overflow:auto;align-content:safe center;touch-action:pan-y}
+@keyframes float{50%{transform:translateY(-6%) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#loading svg{animation:none}}
+body.jv-motion #loading svg{animation:none}
+button{border:none;border-radius:20px;padding:.18em 1em;color:#fff6dc;background:#a84e39;font: min(2vw,3.3vh) Fat,sans-serif;cursor:pointer}
+iframe{position:absolute;inset:6.5% auto auto 3.25%;width:93.5%;height:93.5%;border:0}
+iframe.station{inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+aside{display:none;position:fixed;bottom:10%;max-width:75vw;font-size:4vw;text-align:center}
+body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.hand main{position:absolute;width:auto;height:auto;aspect-ratio:auto;inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);background:#192444}
+body.hand #world{bottom:auto}
+@media(orientation:landscape) and (pointer:coarse){body{background:#192444}main{width:100vw;width:100dvw;height:100vh;height:100dvh;aspect-ratio:auto}}
+#coop-layer{position:absolute;inset:0;z-index:7;pointer-events:none;font-family:Body,sans-serif;color:#272336;display:none}
+#coop-layer [hidden]{display:none!important}
+#coop-layer .coop-pill{position:absolute;right:14px;bottom:88px;pointer-events:auto;border:2px solid #fff7d0a0;border-radius:22px;padding:8px 14px;background:#126f61ee;color:#fff8e5;font:17px Fat,sans-serif;cursor:pointer;box-shadow:0 3px 0 #0a4b43}
+#coop-layer .coop-pill.on{background:#a84e39ee;box-shadow:0 3px 0 #7a3527}
+#coop-layer .coop-panel{position:absolute;right:14px;bottom:14px;pointer-events:auto;width:min(350px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:auto;background:#fffdf6f8;border:2px solid #e8dcc2;border-radius:20px;padding:10px 14px 12px;box-shadow:0 10px 28px #15112c66;font:15px/1.32 Body,sans-serif;text-align:left}
+#coop-layer .coop-head{display:flex;align-items:center;justify-content:space-between;font:21px Fat,sans-serif;color:#1f5d54}
+#coop-layer .coop-x{border:0;background:#f0e6d0;color:#6b5b45;border-radius:50%;width:30px;height:30px;font:20px/1 Body,sans-serif;cursor:pointer}
+#coop-layer .coop-sub{font-size:12.5px;color:#7a6a55;margin:2px 0 6px}
+#coop-layer .coop-note{margin:0 0 6px;font-size:14px;color:#4b4358}
+#coop-layer .coop-row{display:flex;gap:6px;align-items:center;margin:4px 0}
+#coop-layer .coop-code{flex:1;min-width:0;border:2px solid #d9cbb0;border-radius:12px;padding:5px 10px;font:18px Body,sans-serif;letter-spacing:3px;text-transform:uppercase;background:#fff;color:#272336}
+#coop-layer .coop-btn{pointer-events:auto;border:0;border-radius:14px;padding:7px 11px;background:#efe5cf;color:#3d372f;font:14px Body,sans-serif;cursor:pointer;touch-action:manipulation}
+#coop-layer .coop-btn:hover{filter:brightness(.97)}
+#coop-layer .coop-btn-main{display:block;width:100%;margin-top:6px;background:#126f61;color:#fff8e5;font:16px Fat,sans-serif;padding:8px 12px}
+#coop-layer .coop-leave{position:sticky;bottom:0;width:100%;margin-top:8px;background:#f4ded4;color:#7a3527;box-shadow:0 -10px 12px 4px #fffdf6;z-index:1}
+#coop-layer .coop-coderow{display:flex;align-items:baseline;gap:8px;margin:2px 0 2px}
+#coop-layer .coop-codelabel{font-size:13px;color:#7a6a55;text-transform:uppercase;letter-spacing:1px}
+#coop-layer .coop-codebig{font:30px Fat,sans-serif;letter-spacing:7px;color:#1f5d54}
+#coop-layer .coop-role{font-size:13.5px;color:#4b4358}
+#coop-layer .coop-players{font-size:13px;color:#7a6a55;margin-bottom:4px}
+#coop-layer .coop-label{font:14.5px Fat,sans-serif;color:#1f5d54;margin-top:5px;margin-bottom:2px}
+#coop-layer .coop-sayrow{display:flex;flex-wrap:wrap;gap:5px}
+#coop-layer .coop-say{background:#e3f1e8;color:#1f5d54;font-size:13px;padding:4px 8px;border-radius:11px}
+#coop-layer .coop-team{background:#eef5ea;border-radius:11px;padding:5px 8px;color:#1f5d54;white-space:pre-line}
+#coop-layer .coop-team-btn{background:#f7e8bd;color:#5c4520;font-size:13px;padding:4px 8px;border-radius:11px}
+#coop-layer .coop-mode-btn{flex:1;background:#e3f1e8;color:#1f5d54;font-size:13px;padding:4px 8px;border-radius:11px}
+#coop-layer .coop-mode-btn.on{background:#126f61;color:#fff8e5}
+#coop-layer .coop-finish{display:block;width:100%;margin-top:5px;background:#f7e8bd;color:#5c4520;font-size:13px;padding:5px 8px;border-radius:11px}
+#coop-layer .coop-select{flex:1;min-width:0;border:2px solid #d9cbb0;border-radius:12px;padding:4px 8px;font:14px Body,sans-serif;background:#fff;color:#272336}
+#coop-layer .coop-status{font-size:13.5px;color:#1f5d54;margin-top:6px;min-height:0}
+#coop-layer .coop-status.err{color:#9b3a2a}
+#coop-layer .coop-log{font-size:13px;color:#4b4358;white-space:pre-line;margin-top:6px;line-height:1.35;min-height:0}
+#coop-layer .coop-tag{position:absolute;transform:translate(-50%,-100%);background:#221e34d9;color:#fffaf0;padding:2px 8px;border-radius:10px;font:13px Body,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #0006}
+#coop-layer .coop-tag{--c:#ffd258}
+#coop-layer .coop-tag:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:middle;box-shadow:0 0 0 2px #ffffff33}
+#coop-layer .coop-tag:after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:#221e34d9}
+@media(max-width:560px){#coop-layer .coop-panel{right:8px;bottom:118px;font-size:14px;max-height:calc(100% - 130px)}#coop-layer .coop-pill{right:8px;bottom:33%;font-size:15px;padding:7px 12px}}
+#pet-name-layer{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:18px;background:#160f2899;font-family:Body,sans-serif}
+#pet-name-layer[hidden]{display:none!important}
+#pet-name-layer .pet-name-card{width:min(360px,92%);background:#fff9ec;color:#392138;border:3px solid #ffca45;border-radius:24px;padding:20px 22px;box-shadow:0 16px 36px #120a2c80;text-align:center}
+#pet-name-layer .pet-name-title{font:26px Fat,sans-serif;color:#26877e;margin-bottom:10px}
+#pet-name-layer input{width:100%;border:2px solid #d9c5a0;border-radius:14px;padding:10px 12px;background:#fff;color:#392138;text-align:center;font:22px Body,sans-serif;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#pet-name-layer input:focus{border-color:#26877e;box-shadow:0 0 0 3px #26887e33}
+#pet-name-layer .pet-name-row{display:flex;gap:10px;margin-top:12px}
+#pet-name-layer button{flex:1;border:0;border-radius:16px;padding:10px 12px;font:16px Fat,sans-serif;cursor:pointer}
+#pet-name-layer .pet-name-cancel{background:#efe5cf;color:#4b4358}
+#pet-name-layer .pet-name-save{background:#26877e;color:#fff9ec}
+#pet-name-layer .pet-name-tip{font-size:13px;color:#7a6a55;margin-top:8px}
+#jv-save-code{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:#171226cc;padding:18px;touch-action:auto;font-family:Body,sans-serif;color:#272336}
+#jv-save-code .jv-box{width:min(620px,95vw);background:#fffaf0;border-radius:24px;padding:22px;box-shadow:0 18px 60px #0008}
+#jv-save-code h2{font-family:Fat,sans-serif;font-size:28px;margin:0 0 6px}
+#jv-save-code p{font-size:18px;line-height:1.4;color:#645f62;margin:0 0 10px}
+#jv-save-code textarea{width:100%;height:170px;border:2px solid #d8cdb8;border-radius:16px;padding:12px;font:16px/1.4 Body,sans-serif;color:#272336;background:#fff;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto;box-sizing:border-box;resize:none;word-break:break-all}
+#jv-save-code .jv-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:flex-end}
+#jv-save-code button{border:none;border-radius:20px;padding:12px 20px;font:20px Fat,sans-serif;cursor:pointer;touch-action:manipulation}
+#jv-save-code .jv-close{background:#ece8df;color:#116a58}
+#jv-save-code .jv-go{background:#116a58;color:#fffefb}
+#jv-save-code .jv-status{font-size:17px;color:#116a58;margin-top:8px;min-height:22px}
+#print-sheet{display:none}
+@media print{
+ body{display:block!important;background:#fff!important;color:#111!important;height:auto!important;overflow:visible!important}
+ body>*{display:none!important}
+ #print-sheet{display:block!important;position:static!important;font:16px/1.5 Georgia,'Times New Roman',serif;color:#111;padding:0;margin:0;max-width:none}
+ #print-sheet h1{font-size:26px;margin:0 0 4px}
+ #print-sheet h2{font-size:17px;margin:18px 0 4px}
+ #print-sheet .ps-ref{color:#444;font-size:14px;margin-bottom:10px}
+ #print-sheet .ps-verse{font-style:italic;border-left:4px solid #b8862f;padding:6px 12px;margin:8px 0 12px;background:#faf6ec}
+ #print-sheet .ps-story p{margin:0 0 9px}
+ #print-sheet ol{padding-left:22px}
+ #print-sheet .ps-foot{margin-top:22px;font-size:12px;color:#555;border-top:1px solid #bbb;padding-top:6px}
+ #print-sheet img{max-width:100%;height:auto}
+ #print-sheet table{width:100%;border-collapse:collapse}
+ #print-sheet h1,#print-sheet h2{break-after:avoid}
+ @page{margin:18mm}
+}
+body.jv-large #jv-save-code h2{font-size:33px}
+body.jv-large #jv-save-code p{font-size:21px}
+body.jv-large #jv-save-code textarea{font-size:19px}
+body.jv-large #jv-save-code button{font-size:24px}
+body.jv-large #jv-save-code .jv-status{font-size:20px}
+body.jv-large #pet-name-layer .pet-name-title{font-size:31px}
+body.jv-large #pet-name-layer input{font-size:27px}
+body.jv-large #pet-name-layer button{font-size:19px}
+body.jv-large #coop-layer .coop-panel{font-size:17px}
+body.jv-large #coop-layer .coop-head{font-size:26px}
+body.jv-large #coop-layer .coop-note{font-size:16px}
+body.jv-large #coop-layer .coop-code{font-size:21px}
+body.jv-large #coop-layer .coop-btn{font-size:16px}
+body.jv-large #coop-layer .coop-btn-main{font-size:18px}
+body.jv-large #coop-layer .coop-say,body.jv-large #coop-layer .coop-team{font-size:15px}
+body.jv-large #loading span{font-size:clamp(18px,3.8vmin,24px)}
+</style></head>
+<body><main><canvas id="world"></canvas><canvas id="hud" width="1280" height="720" aria-label="Jubilee Valley. Enter to start. WASD to walk, E to interact, Space to jump, M for map, I for journal, R for radio. Mouse clicks work on every button. On a gamepad use the left stick, A to jump or interact, Menu for radio."></canvas>
+<div id="loading" role="status" aria-live="polite">
+<svg aria-hidden="true" viewBox="0 0 160 133" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sprout" x2="0" y2="1"><stop stop-color="#abe887"/><stop offset="1" stop-color="#26b08b"/></linearGradient>
+  <radialGradient id="soot" cx=".55" cy=".29" r=".65"><stop stop-color="#533e59"/><stop offset="1" stop-color="#23172d"/></radialGradient>
+ </defs>
+ <path d="M80 53Q36 49 31 9Q70 9 80 45Q87 6 133 2Q126 43 80 53" fill="url(#sprout)"/>
+ <path d="M46 19L80 51L116 15L80 44Z" fill="#0f745b"/>
+ <ellipse cx="80" cy="81" rx="47" ry="45" fill="#ffb348"/>
+ <ellipse cx="80" cy="79" rx="45" ry="44" fill="url(#soot)"/>
+ <path d="M80 40L85 47L80 54L75 47Z M9 55Q9 67 0 68Q9 69 9 81Q10 69 18 68Q10 67 9 55M138 93Q138 107 129 108Q138 109 138 123Q139 109 147 108Q139 107 138 93M152 42Q152 52 145 53Q152 54 152 64Q153 54 159 53Q153 52 152 42" fill="#ffcf63"/>
+ <g fill="#fff6dd"><ellipse cx="64" cy="74" rx="11" ry="14"/><ellipse cx="96" cy="74" rx="11" ry="14"/></g>
+ <g fill="#22132f"><ellipse cx="65" cy="75" rx="6" ry="9"/><ellipse cx="95" cy="75" rx="6" ry="9"/></g>
+ <g fill="#fff"><circle cx="63" cy="71" r="2.5"/><circle cx="93" cy="71" r="2.5"/></g>
+ <g fill="#f56663"><ellipse cx="51" cy="88" rx="7" ry="4"/><ellipse cx="109" cy="88" rx="7" ry="4"/><ellipse cx="80" cy="89" rx="3.5" ry="4"/></g>
+ <g fill="#443452"><circle cx="45" cy="101" r="10"/><circle cx="115" cy="101" r="10"/></g>
+ <g fill="#f39a3f"><ellipse cx="61" cy="122" rx="10" ry="7"/><ellipse cx="99" cy="122" rx="10" ry="7"/></g>
+</svg>
+<b>Jubilee Valley</b><span>Lighting the valley lamps…</span>
+<a href="">Try again</a></div>
+<input type="file" id="import" accept=".json" hidden>
+<div id="coop-layer" aria-label="Co-op Valley"></div>
+</main>
+<div id="print-sheet" aria-hidden="true"></div>
+<script>window.JV_EASY="%EASY%";window.JV_ART=%ART%</script>
+<script>%CODE%</script></body></html>

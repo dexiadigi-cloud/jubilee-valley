@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jubilee Valley — a gentle Christian valley game for ages 7 to 12</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play Jubilee Valley free in your browser. A gentle Christian valley game for ages 7 to 12 with 30 picture-Bible stories, 39 places to visit and optional online co-op for 1 to 4 friends. No ads, no accounts, no tracking.">
+<meta name="theme-color" content="#14202a">
+<meta property="og:title" content="Jubilee Valley">
+<meta property="og:description" content="A gentle Christian valley game for ages 7 to 12. Free to play in your browser. Works offline. No ads, no accounts, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jubilee-valley.pages.dev/">
+<meta property="og:image" content="https://jubilee-valley.pages.dev/shots/title.jpg">
+<link rel="icon" href="./icon-192.png">
+<style>
+:root{--night:#14202a;--night2:#1c2c38;--ink:#fff1d0;--soft:#d8cff0;--sun:#ffd258;--mint:#a7edd2;--teal:#0a755f;--line:#ffffff24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--sun)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:12px}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:16px;align-items:center}
+.top nav a{color:var(--soft);text-decoration:none}
+.top nav a:hover,.top nav a:focus{color:var(--sun);text-decoration:underline}
+.lang{border:1px solid var(--line);background:#ffffff10;color:var(--ink);border-radius:999px;padding:7px 16px;font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.lang:hover,.lang:focus{border-color:var(--sun);color:var(--sun)}
+.hero{padding:26px 0 10px;text-align:center}
+.kicker{display:inline-block;margin:0 0 14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mint);font-size:15px;letter-spacing:.03em}
+h1{margin:0;font-size:clamp(40px,7vw,78px);line-height:1.02;letter-spacing:-.5px;color:#ffe9a8}
+.lead{margin:18px auto 0;max-width:640px;font-size:clamp(18px,2.3vw,22px);color:var(--ink)}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:26px 0 10px}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:800;font-size:20px;text-decoration:none;border:2px solid transparent}
+.btn.play{background:linear-gradient(#ffe396,#ffc358);color:#272336;border-color:#fff8c9}
+.btn.play:hover,.btn.play:focus{background:#ffe9a8}
+.btn.alt{background:#0a6458;color:#fff;border-color:var(--mint)}
+.btn.alt:hover,.btn.alt:focus{background:#0d7c6c}
+.fine{margin:8px 0 0;color:var(--soft);font-size:15px}
+.shot{margin:26px 0 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px #0006}
+.shot img{width:100%}
+section{padding:46px 0 0}
+h2{margin:0 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.12;color:#ffe9a8}
+.sub{margin:0 0 24px;color:var(--soft);max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:20px;color:var(--mint)}
+.card p{margin:0;color:#f4ead3;font-size:16px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.gallery figure{margin:0;background:var(--night2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery img{width:100%}
+.gallery figcaption{padding:10px 16px;font-size:15px;color:var(--soft)}
+.phoneBox{margin-top:22px;display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.phoneBox img{border-radius:16px;border:1px solid var(--line)}
+.phoneBox p{margin:0;color:#f4ead3}
+.parents{background:var(--night2);border:1px solid var(--line);border-radius:22px;padding:26px}
+.parents ul{margin:0 0 18px;padding-left:22px}
+.parents li{margin:6px 0}
+.parents .note{font-size:15px;color:var(--soft)}
+.faq{display:grid;gap:12px}
+.faq details{background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--ink)}
+.faq details[open] summary{color:var(--mint);margin-bottom:8px}
+.faq p{margin:0;color:#f4ead3;font-size:16px}
+.contact{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.contact a{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:16px;color:var(--ink);background:#ffffff10}
+.contact a:hover,.contact a:focus{border-color:var(--sun);color:var(--sun)}
+footer{margin-top:52px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
+footer a{color:var(--soft)}
+footer p{margin:6px 0}
+@media (max-width:720px){
+ .top nav{gap:10px;font-size:14px}
+ .top nav a{display:none}
+ .gallery{grid-template-columns:1fr}
+ .phoneBox{grid-template-columns:1fr;text-align:center}
+ .phoneBox img{width:200px;margin:0 auto}
+ .parents{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+// Keep old invite and test links working: any query or hash goes to the game.
+if(location.search||location.hash){location.replace('./Jubilee-Valley.html'+location.search+location.hash)}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="./"><img src="./icon-192.png" alt="" width="44" height="44">Jubilee Valley</a>
+ <nav aria-label="Page links" data-es-aria="Enlaces de la página">
+  <a href="#inside" data-es="Qué encontrarás">What is inside</a>
+  <a href="#pictures" data-es="Imágenes">Pictures</a>
+  <a href="#parents" data-es="Para padres">For parents</a>
+  <a href="#faq" data-es="Preguntas">FAQ</a>
+  <a href="#feedback" data-es="Comentarios">Feedback</a>
+  <button class="lang" id="lang" type="button" onclick="toggleLang()">Español</button>
+ </nav>
+</header>
+
+<main>
+<div class="hero">
+ <p class="kicker" data-es="Gratis · Edades 7 a 12 · Funciona sin conexión">Free · Ages 7 to 12 · Works offline</p>
+ <h1>Jubilee Valley</h1>
+ <p class="lead" data-es="Un juego cristiano y tranquilo. Explora pueblos pequeños, ayuda a tus vecinos, lee cuentos de la Biblia en imágenes y juega con hasta 4 amigos.">A gentle Christian valley game. Explore small towns, help neighbors, read picture-Bible stories, and play with up to 4 friends.</p>
+ <div class="cta">
+  <a class="btn play" href="./Jubilee-Valley.html" data-es="Jugar gratis">Play free</a>
+  <a class="btn alt" href="#parents" data-es="Para padres">For parents</a>
+ </div>
+ <p class="fine" data-es="Sin anuncios · Sin cuentas · Sin rastreo · Sin compras dentro de la aplicación">No ads · No accounts · No tracking · No in-app purchases</p>
+ <p class="shot"><img src="./shots/title.jpg" width="1000" height="563" alt="The Jubilee Valley title screen: lanterns, a child, a bunny and a mouse at a lantern table." data-es-alt="La pantalla de inicio de Jubilee Valley: faroles, un niño, un conejito y un ratón junto a una mesa con un farol."></p>
+</div>
+
+<section id="inside">
+ <h2 data-es="Qué encontrarás">What is inside</h2>
+ <p class="sub" data-es="Un juego para casa, iglesia y clase. Cada tarea se puede hacer solo sin conexión. No hay forma de perder ni presión.">One game for home, church and class. Every task can be done alone offline. No fail state and no pressure.</p>
+ <div class="grid">
+  <div class="card"><h3 data-es="30 cuentos de la Biblia en imágenes">30 picture-Bible stories</h3><p data-es="Desde Génesis hasta Apocalipsis en el Salón de Cuentos, cada uno con un versículo, tres preguntas para conversar y una oración breve.">From Genesis to Revelation in the Story Hall, each with a verse, three talk-together questions and a short prayer.</p></div>
+  <div class="card"><h3 data-es="40 versículos para memorizar y 8 himnos">40 memory verses and 8 hymns</h3><p data-es="Práctica y repaso suaves con la Berean Standard Bible, la King James Version o la Reina-Valera 1909 en español.">Gentle practice and review with the Berean Standard Bible, King James Version or Spanish Reina-Valera 1909.</p></div>
+  <div class="card"><h3 data-es="Todo un condado para explorar">A whole county to explore</h3><p data-es="39 lugares y 34 actividades: pescar, trenes, cocinar, la Mina de Sal, mascotas en Rescate Farol, la Cocina del Valle y más.">39 places, 34 activities: fishing, trains, cooking, the Salt Mine, pets at Lantern Rescue, Valley Kitchen and more.</p></div>
+  <div class="card"><h3 data-es="Valle Cooperativo (opcional)">Co-op Valley (optional)</h3><p data-es="De 1 a 4 jugadores en línea. Crea un código de sala de 4 letras y compártelo. Solo frases amables ya preparadas: sin chat escrito ni voz.">1 to 4 players online. Make a 4-letter room code and share it. Preset kind phrases only: no typing chat and no voice.</p></div>
+  <div class="card"><h3 data-es="Recuerdos de familia">Family keepsakes</h3><p data-es="Un álbum familiar de postales, páginas para colorear, una hoja semanal, una hoja de progreso y un plan de 12 semanas para padres y maestros.">A family album of postcards, coloring pages, a week sheet, a progress sheet and a 12-week lesson pack for parents and teachers.</p></div>
+  <div class="card"><h3 data-es="Inglés y español">English and Spanish</h3><p data-es="Cambia el idioma en Ajustes o en la pantalla de inicio. El tamaño de letra, la fuente fácil de leer y la lectura en voz alta ayudan a los lectores más jóvenes.">Switch language in Settings or on the title screen. Text size, easy-read font and read-aloud help younger readers.</p></div>
+ </div>
+ <div class="phoneBox">
+  <img src="./shots/phone.jpg" width="600" height="1299" alt="Jubilee Valley on a phone screen." data-es-alt="Jubilee Valley en la pantalla de un teléfono.">
+  <p data-es="Se juega en teléfono, tableta y computadora. Usa toque, teclado, ratón o control. Instálalo como aplicación desde Ajustes o usa Agregar a pantalla de inicio para jugar sin internet."><strong>Plays on phone, tablet and computer.</strong> Use touch, keyboard, mouse or a controller. Install it as an app from Settings or use Add to Home Screen to play without the internet.</p>
+ </div>
+</section>
+
+<section id="pictures">
+ <h2 data-es="Imágenes del valle">Pictures from the valley</h2>
+ <div class="gallery">
+  <figure><img src="./shots/valley.jpg" width="1000" height="563" alt="The player walks through Jubilee toward the Story Hall." data-es-alt="El jugador camina por Jubilee hacia el Salón de Cuentos." loading="lazy"><figcaption data-es="Camina por el valle y conoce a tus vecinos.">Walk the valley and meet your neighbors.</figcaption></figure>
+  <figure><img src="./shots/stories.jpg" width="1000" height="563" alt="The Story Hall screen with 30 Bible stories from Creation to the mustard seed." data-es-alt="La pantalla del Salón de Cuentos con 30 cuentos de la Biblia, desde la Creación hasta la semilla de mostaza." loading="lazy"><figcaption data-es="El Salón de Cuentos: 30 cuentos desde la Creación hasta la semilla de mostaza.">The Story Hall: 30 stories from Creation to the mustard seed.</figcaption></figure>
+ </div>
+</section>
+
+<section id="parents">
+ <h2 data-es="Para padres, cuidadores y maestros">For parents, carers and teachers</h2>
+ <div class="parents">
+  <ul>
+   <li data-es="<strong>Sin anuncios, sin cuentas, sin rastreo y sin compras dentro de la aplicación.</strong> El progreso, los perfiles, las oraciones y las fotos se quedan en tu dispositivo."><strong>No ads, no accounts, no tracking and no in-app purchases.</strong> Progress, profiles, prayers and photos stay on your device.</li>
+   <li data-es="<strong>Un jugador funciona sin conexión.</strong> La lectura en voz alta usa la voz integrada en tu dispositivo."><strong>Single-player works offline.</strong> Read aloud uses the voice built into your device.</li>
+   <li data-es="<strong>El Valle Cooperativo es opcional y seguro por diseño.</strong> Los jugadores entran con un código de sala de 4 letras. No hay chat escrito ni voz: solo frases amables ya preparadas y aplausos. Las notas entre amigos son mensajes ya preparados que guarda Cloudflare hasta 7 días y luego se borran. El estado de la sala se borra cuando sale el anfitrión o el último jugador."><strong>Co-op Valley is optional and safe by design.</strong> Players join with a 4-letter room code. There is no typing chat and no voice: only preset kind phrases and cheers. Notes between friends are preset messages that Cloudflare keeps for up to 7 days and then deletes. The room state is deleted when the host leaves or the last player leaves.</li>
+   <li data-es="<strong>No hay forma de perder.</strong> Cada séptimo día del juego es un día de descanso."><strong>No fail state.</strong> Every seventh game day is a rest day.</li>
+   <li data-es="<strong>No recogemos el nombre, correo, fotos, voz, contactos ni ubicación de un niño.</strong>"><strong>We do not collect a child's name, email, photos, voice, contacts or location.</strong></li>
+  </ul>
+  <p class="note" data-es="La pantalla de inicio tiene un botón <strong>Para padres</strong> con las promesas principales. La nota de privacidad completa y la lista de contenidos están en PRIVACY.md junto a los archivos del juego. Esto no es asesoramiento legal.">The title screen has a <strong>For parents</strong> button with the main promises. The full privacy note and content list are in PRIVACY.md beside the game files. This is not legal advice.</p>
+  <div class="contact">
+   <a href="https://github.com/dexiadigi-cloud/jubilee-valley/blob/main/PRIVACY.md" data-es="Lee PRIVACY.md">Read PRIVACY.md</a>
+   <a href="#feedback" data-es="Enviar comentarios">Send feedback</a>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <h2 data-es="Preguntas que hacen los padres">Questions parents ask</h2>
+ <p class="sub" data-es="Respuestas cortas a las dudas más comunes.">Short answers to the questions we hear most.</p>
+ <div class="faq">
+  <details>
+   <summary data-es="¿Jubilee Valley es de verdad gratis?">Is Jubilee Valley really free?</summary>
+   <p data-es="Sí. Se juega gratis en el navegador. No hay anuncios, ni cuentas, ni compras dentro de la aplicación, ni rastreo. Un adulto puede leer las promesas principales en la pantalla de inicio, en Para padres.">Yes. It plays free in the browser. There are no ads, no accounts, no in-app purchases and no tracking. A parent can read the main promises on the title screen under For parents.</p>
+  </details>
+  <details>
+   <summary data-es="¿Para qué edades es?">What ages is it for?</summary>
+   <p data-es="La edad principal es de 7 a 12 años. Los niños más pequeños pueden jugar con un adulto al lado. Es tranquilo y suave, y también lo disfrutan los padres.">The core age is 7 to 12. Younger children can play with a grown-up beside them. It is gentle and calm enough for parents to enjoy too.</p>
+  </details>
+  <details>
+   <summary data-es="¿Mi hijo puede jugar sin internet?">Can my child play without the internet?</summary>
+   <p data-es="Sí. Un jugador funciona sin conexión. Visita la página una vez con internet y luego usa Instalar aplicación en Ajustes, o Agregar a pantalla de inicio en un teléfono. El Valle Cooperativo es lo único que necesita internet, y es opcional.">Yes. Single-player works offline. Visit the page once while online, then use Install app in Settings, or Add to Home Screen on a phone. Co-op Valley is the only part that needs the internet, and it is optional.</p>
+  </details>
+  <details>
+   <summary data-es="¿Es seguro el cooperativo en línea?">Is online co-op safe?</summary>
+   <p data-es="El Valle Cooperativo es opcional. Los amigos entran con un código de sala de 4 letras y el anfitrión deja entrar a cada uno. Los jugadores solo usan frases amables y aplausos ya preparados: no hay chat escrito ni voz. Las postales y oraciones entre amigos también son mensajes ya preparados; Cloudflare los guarda hasta 7 días y luego los borra.">Co-op Valley is optional. Friends join with a 4-letter room code and the host lets each one in. Players can only use preset kind phrases and cheers: there is no typing chat and no voice. Postcards and prayers between friends are preset messages too; Cloudflare keeps them for up to 7 days and then deletes them.</p>
+  </details>
+  <details>
+   <summary data-es="¿Cuánto dura una sesión?">How long is one sitting?</summary>
+   <p data-es="Un día tiene tres pasos sencillos, así que un niño puede jugar diez minutos o una hora. No hay forma de perder. Cada séptimo día del juego es un día de descanso y no se pierde nada.">A day has three simple steps, so a child can play for ten minutes or an hour. There is no fail state. Every seventh game day is a rest day, and nothing is lost.</p>
+  </details>
+  <details>
+   <summary data-es="¿Cómo lo pongo en un teléfono o tableta?">How do I put it on a phone or tablet?</summary>
+   <p data-es="En iPhone y iPad, toca Compartir y luego Agregar a pantalla de inicio. En Android, abre el menú del navegador y toca Instalar aplicación o Agregar a pantalla de inicio. En Ajustes hay una tarjeta de Agregar a pantalla de inicio con estos pasos.">On iPhone and iPad, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Install app or Add to Home screen. Settings has an Add to Home Screen card with these steps.</p>
+  </details>
+ </div>
+</section>
+
+<section id="feedback">
+ <h2 data-es="¿Preguntas o comentarios?">Questions or feedback?</h2>
+ <p class="sub" data-es="Padres, cuidadores y maestros: cuéntennos qué funcionó y qué fue difícil. Por favor, no envíen el nombre de un niño ni otros datos personales.">Parents, carers and teachers: tell us what worked and what was hard. Please do not send a child's name or other personal details.</p>
+ <div class="contact">
+  <a href="mailto:dexiadigi@gmail.com?subject=Jubilee%20Valley%20feedback" data-es="Correo a dexiadigi@gmail.com">Email dexiadigi@gmail.com</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p data-es="Jubilee Valley © 2026 Jeremiah Lee — Dexia Digi. Gratis, sin anuncios, sin rastreo.">Jubilee Valley © 2026 Jeremiah Lee — Dexia Digi. Free to play, no ads, no tracking.</p>
+ <p data-es="Construido sobre Smoove Hollow de bonejohnson8 (licencia MIT). <a href=&quot;https://github.com/dexiadigi-cloud/jubilee-valley&quot;>Código y créditos</a>.">Built on Smoove Hollow by bonejohnson8 (MIT license). <a href="https://github.com/dexiadigi-cloud/jubilee-valley">Source and credits</a>.</p>
+</footer>
+</div>
+<script>
+// English and Spanish on the one page. The choice is kept on this device only.
+(function(){
+ const KEY='jubilee.valley.landing.lang'
+ const items=[...document.querySelectorAll('[data-es]')]
+ for(const el of items)el.dataset.en=el.innerHTML
+ const alts=[...document.querySelectorAll('[data-es-alt]')]
+ for(const el of alts)el.dataset.enAlt=el.alt
+ const nav=document.querySelector('header nav')
+ const EN={title:document.title,desc:document.querySelector('meta[name="description"]').content,aria:'Page links'}
+ const ES={title:'Jubilee Valley — un juego cristiano y tranquilo para edades de 7 a 12 años',desc:'Juega Jubilee Valley gratis en tu navegador. Un juego cristiano y tranquilo para edades de 7 a 12 años con 30 cuentos de la Biblia en imágenes, 39 lugares para visitar y cooperativo en línea opcional para 1 a 4 amigos. Sin anuncios, sin cuentas, sin rastreo.',aria:'Enlaces de la página'}
+ let lang='en'
+ try{if(localStorage.getItem(KEY)==='es')lang='es'}catch{}
+ if(!lang&&/^es/i.test(navigator.language||''))lang='es'
+ function apply(){
+  const es=lang==='es'
+  document.documentElement.lang=es?'es':'en'
+  document.title=es?ES.title:EN.title
+  document.querySelector('meta[name="description"]').content=es?ES.desc:EN.desc
+  if(nav)nav.setAttribute('aria-label',es?ES.aria:EN.aria)
+  for(const el of items)el.innerHTML=es?el.dataset.es:el.dataset.en
+  for(const el of alts)el.alt=es?el.dataset.esAlt:el.dataset.enAlt
+  document.getElementById('lang').textContent=es?'English':'Español'
+  document.getElementById('lang').setAttribute('aria-label',es?'Show this page in English':'Mostrar esta página en español')
+ }
+ window.toggleLang=function(){
+  lang=lang==='es'?'en':'es'
+  try{localStorage.setItem(KEY,lang)}catch{}
+  apply()
+ }
+ if(lang==='es'){apply()}
+})()
+</script>
+</body>
+</html>

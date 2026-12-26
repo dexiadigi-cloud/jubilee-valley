@@ -1,0 +1,12 @@
+# Cloudflare Pages headers for Jubilee Valley.
+# Revalidate on every load so a new build is picked up at once.
+/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+/Jubilee-Valley.html
+  Content-Type: text/html; charset=utf-8
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+/sw.js
+  Cache-Control: no-cache

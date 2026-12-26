@@ -1,0 +1,24 @@
+# Build outputs
+/Smoove-Hollow-*.html
+/Grand-Tour-Host.zip
+/hollow10/game.js
+/hollow10/node_modules/
+/hollow10/qa/fixtures/
+/hollow10/picture-show/
+*.tmp
+
+# Wrangler local state (Cloudflare dev)
+.wrangler/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Generated picture copies (built from hollow10/assets/art) are stored in
+# this repo (art/*.jpg) so a clone can serve the page without a build.
+# Generated music copies (built from hollow10/assets/music) are stored in
+# this repo (music/*.mp3) so a clone can serve the page without a build.
+# Untrimmed music masters (local only)
+/hollow10/assets/music/originals/
