@@ -7,31 +7,31 @@ import {NEEDS,isLordDay} from './faithData.mjs'
 
 // Plain directions from the "Up next" goal id to a place and a button.
 const HOW={
- cinema:'Press C outdoors, or E at the Story Hall doors.',
- union:'Walk to Meeting House in Cedar Falls and press E.',
- smith:'Walk to the forge by the Story Hall and press E.',
- mine:'Walk to Salt Mine and press E at the gate.',
- popcorn:'Walk to the popcorn cart and press E.',
- radio:'Press M, ride to Beacon Tower, and press E.',
- vinyl:'Press M, ride to Beacon Tower, and press E.',
- glide:'Press M, ride to Cloudline, and press E.',
- stars:'Press M, ride to Stargazer Ridge, and press E.',
- clock:'Press M, ride to Cedar Falls, and press E at the clock.',
- golf:'Press M, ride to Cedar Falls, and press E at Glow Putt.',
- pinball:'Press M, ride to Cedar Falls, and press E at Lantern Ball.',
- freight:'Press M, ride to Cedar Falls, and press E at the depot.',
- stage:'Press M, ride to Market Row, and press E at Lamplight Hall.',
- rescue:'Press M, ride to Lantern Rescue, and press E at the door.',
- shop:'Walk to The Mercantile on Market Row and press E.',
- cart:'Press M, ride to Cedar Falls, and press E at the rail cart.',
- diner:'Press M, ride to Market Row, and press E at Welcome Table.',
- fish:'Walk to Stillwater Lake and press E, then Space to cast.',
- home:'Walk to your cabin and press E at the door.',
- forest:'Press M, ride to the forest, and press E at Boaz’s cabin.',
- light:'Press M, ride to Lantern Point, and press E.',
- deep:'Walk to Stillwater Cave and press E.',
- farm:'Walk to the turnip plots east of your cabin and press E.',
- hall:'Press M, ride to Market Row, and press E at Heritage Hall.'
+ cinema:'Press C outdoors, or press M, pick The Story Hall, and press E.',
+ union:'Press M, pick Meeting House, and press E.',
+ smith:'Press M, pick Caleb’s Forge, and press E.',
+ mine:'Press M, pick Salt Mine, and press E at the gate.',
+ popcorn:'Press M, pick Popcorn Cart, and press E.',
+ radio:'Press M, pick Beacon Tower, and press E.',
+ vinyl:'Press M, pick Hymn Drop, and press E.',
+ glide:'Press M, pick Kite Bluff, and press E.',
+ stars:'Press M, pick Stargazer Ridge, and press E.',
+ clock:'Press M, pick Mill Clock, and press E.',
+ golf:'Press M, pick Glow Putt, and press E.',
+ pinball:'Press M, pick Lantern Ball, and press E.',
+ freight:'Press M, pick Valley Freight, and press E.',
+ stage:'Press M, pick Lamplight Hall, and press E.',
+ rescue:'Press M, pick Lantern Rescue, and press E.',
+ shop:'Press M, pick The Mercantile, and press E.',
+ cart:'Press M, pick Rail Run, and press E.',
+ diner:'Press M, pick The Welcome Table, and press E.',
+ fish:'Press M, pick Stillwater Lake, and press E, then Space to cast.',
+ home:'Press M, pick Home, and press E at the door.',
+ forest:'Press M, pick Boaz’s cabin, and press E.',
+ light:'Press M, pick Lantern Point, and press E.',
+ deep:'Press M, pick Stillwater Cave, and press E.',
+ farm:'Press M, pick Open Fields, and press E.',
+ hall:'Press M, pick Heritage Hall, and press E.'
 }
 export function goalHelp(id){
  let place='the next stop'
@@ -60,7 +60,7 @@ export function todayList(s,g){
  let faith
  if(lord&&!attended)faith={text:'Worship at the Meeting House',sub:'Walk to Meeting House in Cedar Falls and press E.',done:false}
  else if(prayed)faith={text:'You prayed today',sub:'Say another prayer or sing a hymn any time.',done:true}
- else faith={text:'Say a prayer today',sub:'Meeting House → Prayer, or press I to open your journal.',done:false}
+ else faith={text:'Say a prayer today',sub:'Press I, open Meeting House, and pick Prayer.',done:false}
  const postcards=f.postcards||[],seen=s.show?.seen||{}
  const pick=s.day%3
  let joy

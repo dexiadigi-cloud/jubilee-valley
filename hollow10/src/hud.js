@@ -92,6 +92,7 @@ export function controls(ctx,c){
 }
 export function hud(ctx,c){
  const s=ctx.state,w=ctx.world,n=w.near,h=s.hour,t=w.time
+ const fd=firstDay(s),opening=fd.left>0&&s.day===1
  const time=(Math.floor(h)%12||12)+':'+String(Math.floor(h*60)%60).padStart(2,'0')+(h<12?' AM':' PM')
  const forecastText=forecast(s.day,h),outside=s.x<200||s.x>600
  const card=ctx.button(24,22,263,80,()=>ctx.open('journal'))
@@ -103,7 +104,7 @@ export function hud(ctx,c){
  function hot(x,y,txt){tooltip=[x,y,txt]}
  // A waiting grace story, including the first letter, opens from this card.
  const waiting=readyStory(s)
- if(waiting){
+ if(waiting&&!opening){
   const hx=299,hy=22,hw=282,hh=57,sx=ctx.button(hx,hy,hw,hh,()=>ctx.open('faith',{page:'story',scene:waiting}))
   chip(c,hx,hy,hw,hh,sx?'#ffe898':ivory)
   oval(c,hx+24,hy+hh/2,9,9,sx?pine:honey,0,white,2)
@@ -112,13 +113,15 @@ export function hud(ctx,c){
  }
  // One verse for the whole day. Tap it to open that verse in Verse memory.
  // It sits under the story hint slot and right of the day and goal column.
- const vt=verseToday(s)
- const vs=ctx.button(299,88,282,42,()=>ctx.open('faith',{page:'verses',vsel:vt.index,vpage:0,vmode:'read',vreveal:false}))
- chip(c,299,88,282,42,vs?'#ffe898':ivory,21)
- oval(c,322,109,8,8,vs?pine:honey,0,white,2)
- text(c,'Verse for today',338,110,15,146,pine,'left')
- text(c,vt.ref,568,110,13,142,'#635864','right','Body')
- if(vs)hot(440,136,'Verse for today   ·   '+vt.ref)
+ if(!opening){
+  const vt=verseToday(s)
+  const vs=ctx.button(299,88,282,42,()=>ctx.open('faith',{page:'verses',vsel:vt.index,vpage:0,vmode:'read',vreveal:false}))
+  chip(c,299,88,282,42,vs?'#ffe898':ivory,21)
+  oval(c,322,109,8,8,vs?pine:honey,0,white,2)
+  text(c,'Verse for today',338,110,15,146,pine,'left')
+  text(c,vt.ref,568,110,13,142,'#635864','right','Body')
+  if(vs)hot(440,136,'Verse for today   ·   '+vt.ref)
+ }
  const fm=ctx.button(597,19,154,63,()=>ctx.radio())
  chip(c,600,22,148,57,fm?honey:ivory)
  radioMark(c,632,50,.8)
@@ -144,6 +147,22 @@ export function hud(ctx,c){
  chip(c,24,114,width,42,focus?pine:glass)
  c.save();c.translate(46,135);c.rotate(Math.atan2(p.y-s.z,p.x-s.x));poly(c,[10,0,-8,-8,-5,0,-8,8],honey);c.restore()
  text(c,task,65,135,20,width-55,paper,'left','Body')
+ // A gold arrow on the screen edge points to the goal when its ring is off screen.
+ const gg=w.goalGuide
+ if(gg&&!gg.on&&!ctx.inTour&&!ctx.tourOpen){
+  let dx=gg.x-640,dy=gg.y-360
+  const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len
+  let tt=Infinity
+  if(dx>1e-4)tt=Math.min(tt,(1206-640)/dx)
+  if(dx<-1e-4)tt=Math.min(tt,(330-640)/dx)
+  if(dy>1e-4)tt=Math.min(tt,(598-360)/dy)
+  if(dy<-1e-4)tt=Math.min(tt,(150-360)/dy)
+  const ax=640+dx*tt,ay=360+dy*tt,r=29+2.5*sin(6*t)
+  const over=ctx.button(ax-r-4,ay-r-4,r*2+8,r*2+8,()=>ctx.open('map',sites.indexOf(p)))
+  oval(c,ax,ay,r,r,over?'#ffe898':'#ffc94d',0,'#fff6dc',3)
+  c.save();c.translate(ax,ay);c.rotate(Math.atan2(dy,dx));poly(c,[13,0,-10,-10,-6,0,-10,10],ink);c.restore()
+  if(over)hot(ax,ay-46,p.name+'   ·   Map   ·   M')
+ }
  for(let v of w.folk){
   const pos=v.n.position
   if(!v.n.visible||Math.hypot(pos.x-s.x,pos.z-s.z)>5.35||v.kind===n?.id)continue
@@ -184,7 +203,6 @@ export function hud(ctx,c){
  }
  chip(c,1194,635,62,62,target||net?honey:ivory);mark(c,'net',1225,666,39)
  if(net)hot(1174,578,'Swing net   ·   B')
- const fd=firstDay(s)
  if(fd.left>0&&s.day<=7){
   const fx=24,fy=166,fw=292,fh=46+fd.steps.length*32
   chip(c,fx,fy,fw,fh,ivory,22)

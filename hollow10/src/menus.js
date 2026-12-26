@@ -406,15 +406,24 @@ function conversation(ctx,c,u){
   'Under the railing':'bridge','Cedar Falls':'falls','Jubilee Pier':'wheel','Cedar Springs':'bath',
   'Turnip co-op':'farm','Lantern Point':'light','The keeper':'light','Stillwater Cave':'deep'
  })[u.title]||'station'
+ const acts=u.actions?.length?u.actions:null
  rect(c,0,0,1280,720,gradient(c,0,173,0,547,'#180d2600','#180d268a'))
- surface(c,123,471,1034,207,34,paper,4,'#fffdf7')
- oval(c,228,574,72,72,v>=0?'#f9ebc7':'#efe7d7')
- emblem(c,mark,228,574,v>=0?1.65:1.28)
- text(c,u.title,337,516,31,653,pine)
- copy(c,u.text,337,549,711,106,26,ink)
- oval(c,1096,615,26,26,mint)
- arrow(c,1096+(reduceMotion()?0:Math.sin(ctx.time*4)*2),615)
+ const top=acts?431:471,h=acts?247:207
  ctx.button(0,0,1280,720,ctx.choose)
+ surface(c,123,top,1034,h,34,paper,4,'#fffdf7')
+ oval(c,228,top+103,72,72,v>=0?'#f9ebc7':'#efe7d7')
+ emblem(c,mark,228,top+103,v>=0?1.65:1.28)
+ text(c,u.title,337,top+45,31,acts?560:653,pine)
+ if(u.pages?.length)text(c,(u.i+1)+' of '+u.pages.length,1048,top+43,18,120,stone,'right','Body')
+ copy(c,u.text,337,top+78,711,acts?88:106,26,ink)
+ if(acts){
+  const bw=acts.length>1?300:340
+  action(ctx,c,337,top+h-62,bw,46,acts[0].label,acts[0].fn,'primary',19)
+  if(acts.length>1)action(ctx,c,337+bw+16,top+h-62,150,46,acts[1].label,acts[1].fn,'secondary',19)
+ }else{
+  oval(c,1096,615,26,26,mint)
+  arrow(c,1096+(reduceMotion()?0:Math.sin(ctx.time*4)*2),615)
+ }
 }
 const petKinds=['canary','little brown bat','star-nosed mole','cave salamander']
 export function keepsakeRows(s){

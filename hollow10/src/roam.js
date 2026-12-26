@@ -6,7 +6,8 @@ import {mark,disk,face,dusk,pine,paper,honey,mint} from './touchart.js'
 import {sites,site} from './places.js'
 import {forecast} from './weather.js'
 import {bugs} from './insects.js'
-import {isLordDay} from './faithData.mjs'
+import {isLordDay,readyStory} from './faithData.mjs'
+import {firstDay} from './today.js'
 const {min,max,round,abs,sin,cos,PI}=Math
 const smoke='#201b32c7'
 const clock=s=>(Math.floor(s.hour)%12||12)+':'+String(Math.floor(s.hour*60)%60).padStart(2,'0')+(s.hour<12?' AM':' PM')
@@ -98,6 +99,24 @@ export function roam(ctx,c,W,H,tap,flash,thumb,held){
  tap(u-249,Y-47,94,94,()=>ctx.radio())
  glass(c,u-101,Y,'map',()=>ctx.open('map',startIndex(s)),tap,42)
  glass(c,u,Y,'grid',()=>ctx.open('pocket'),tap,42)
+ // Up next card under the day chip, like the wide HUD goal pill.
+ const [task,id]=ctx.goal()
+ const gx=26,gy=122,gw=small?348:352,gh=56
+ face(c,gx,gy,gw,gh,smoke,28,3)
+ mark(c,'map',gx+30,gy+gh/2,30,paper)
+ txt(c,task,gx+58,gy+gh/2+1,min(26,270/task.length),paper,'left','Body')
+ tap(gx-4,gy-4,gw+8,gh+8,()=>ctx.open('map',sites.indexOf(site(id))))
+ // A waiting grace story shows the same hint card as the wide HUD.
+ // On Day 1 the first-day steps come first, so the goal card is the only call.
+ const waiting=readyStory(s),opening=firstDay(s).left>0&&s.day===1
+ if(waiting&&!opening){
+  const sy=gy+gh+8,sh=60
+  face(c,gx,sy,gw,sh,honey,30)
+  mark(c,'next',gx+30,sy+sh/2,30,dusk)
+  txt(c,'A story is ready',gx+58,sy+sh*.36,21,dusk,'left')
+  txt(c,'At the Meeting House',gx+58,sy+sh*.71,15,'#7a5a2f','left','Body')
+  tap(gx-4,sy-4,gw+8,sh+8,()=>ctx.open('faith',{page:'story',scene:waiting}))
+ }
  // Only the relevant action sits beneath the right thumb.
  const x=W-120,y=H-145
  if(n){
@@ -132,7 +151,7 @@ export function roam(ctx,c,W,H,tap,flash,thumb,held){
  const a=w.catchNote
  if(a){
   const label=(a.fresh?'New   ':'')+bugs[a.id].name
-  const y=small?156:184
+  const y=small?286:290
   c.save();c.globalAlpha=min(1,a.ttl/.22)
   face(c,W/2-219,y-44,438,88,'#282039e8',44)
   mark(c,'butterfly',W/2-178,y,49)
@@ -142,5 +161,5 @@ export function roam(ctx,c,W,H,tap,flash,thumb,held){
   face(c,W/2-135,y+55,270,60,paper,30)
   txt(c,note,W/2,y+85,25,dusk)
   tap(W/2-220,y-44,440,170,()=>ctx.enter('guide'));c.restore()
- }else if(flash&&!flash.hint)toast(c,W,small?163:183,flash.text)
+ }else if(flash&&!flash.hint)toast(c,W,small?286:290,flash.text)
 }

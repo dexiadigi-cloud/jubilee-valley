@@ -3,10 +3,15 @@ import {tr} from './i18n.js'
 let mapBinding=null
 export function setBindingLabels(map){mapBinding=map}
 export function getBindingLabels(){return mapBinding}
+// Draw text that is already translated (used for lines wrapped from a
+// translated sentence, so each line is not looked up again).
+export function rawTxt(c,text,x,y,size,color='#fff5d9',align='center',font='Fat',stroke=0,strokeColor='#352038'){
+ c.save();c.font=(size*textScale())+'px '+font+',sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineJoin='round';if(stroke){c.strokeStyle=strokeColor;c.lineWidth=stroke;c.strokeText(text,x,y)}c.fillStyle=color;c.fillText(text,x,y);c.restore()
+}
 export function txt(c,text,x,y,size,color='#fff5d9',align='center',font='Fat',stroke=0,strokeColor='#352038'){
  if(mapBinding&&typeof text==='string')text=mapBinding(text)
  text=tr(text)
- c.save();c.font=(size*textScale())+'px '+font+',sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineJoin='round';if(stroke){c.strokeStyle=strokeColor;c.lineWidth=stroke;c.strokeText(text,x,y)}c.fillStyle=color;c.fillText(text,x,y);c.restore()
+ rawTxt(c,text,x,y,size,color,align,font,stroke,strokeColor)
 }
 export function panel(c,x,y,w,h,fill='#fffaf0',border='#573538',r=18,lw=4){
  // Keep instrument markings and timing windows precise. Only larger UI

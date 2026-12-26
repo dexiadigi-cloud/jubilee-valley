@@ -369,14 +369,21 @@ function close(){
  if(hostWatch)ctx.coop.watchEnd?.()
 }
 function closeFaith(){faithLeave(ctx);stopSpeech()}
-function chat(title,text,done){
- ctx.modal={name:'chat',opened:ctx.time,i:0,title,text,done};ctx.tone(440,.1,'triangle',.04,665)
+function chat(title,text,done,extra){
+ ctx.modal={name:'chat',opened:ctx.time,i:0,title,text,done,...extra};ctx.tone(440,.1,'triangle',.04,665)
  stopSpeech()
  if(s.faith?.readAloud&&!saved)speak(title+'. '+text)
 }
 function choose(){
  let u=ctx.modal
  if(!u)return
+ // A chat with pages steps forward; a chat with buttons runs its main choice.
+ if(u.name==='chat'&&u.pages&&u.i<u.pages.length-1){
+  u.i++;u.title=u.pages[u.i].title;u.text=u.pages[u.i].text;ctx.tone(440,.08,'triangle',.04,700)
+  stopSpeech();if(s.faith?.readAloud&&!saved)speak(u.title+'. '+u.text)
+  return
+ }
+ if(u.name==='chat'&&u.actions?.length){u.actions[0].fn();return}
    if(u.name==='map'){
   let a=sites[u.i];close();world.warp(a.id);ctx.elapse(.18);transition=.255;ctx.jingle();s.visits[a.id]=true;save();ctx.coop?.travel?.(a.id);return
  }
@@ -419,7 +426,17 @@ function start(){
  ctx.intro=false;transition=.34;ctx.jingle();styleNow();world.warp();save()
  if(!s.flags.welcomed){
   s.flags.welcomed=true;save();ctx.hintUntil=ctx.time+20
-  chat('Welcome to Jubilee Valley',ctx.touch?'Tap and drag to walk. Tap the buttons on the screen to talk, use and catch bugs. Tap ? in your pocket for all the controls. Tap Things to do in your journal to see all the games and places. Name and dress your character in the Wardrobe. The Meeting House is east in Cedar Falls. The Story Hall is above town.':'Use W A S D to walk. Press E to talk or use. Press Space to jump when nothing is near. Press H any time for the controls. Open Things to do in your journal to see all the games and places. Name and dress your character in the Wardrobe. The Meeting House is east in Cedar Falls. The Story Hall is above town.')
+  // Three short cards. Each card gives one idea: walk, go to the goal, more to do.
+  const pages=ctx.touch?[
+   {title:'Welcome to Jubilee Valley',text:'Tap and drag on the left side to walk. Tap A to talk or use. Follow the gold ring and arrow.'},
+   {title:'Go to the Story Hall',text:'Tap the map button at the top. Pick The Story Hall, then tap Travel here. Tap A at its doors.'},
+   {title:'More to do',text:'Tap ? for all controls. Open Things to do to see every game and place. Try Valley Tour too: 12 short games.'}
+  ]:[
+   {title:'Welcome to Jubilee Valley',text:'Use W A S D to walk. Press Space to jump. Follow the gold ring and arrow.'},
+   {title:'Go to the Story Hall',text:'Press M for the map. Press C outdoors for a story. Or pick The Story Hall on the map, then press E at its doors.'},
+   {title:'More to do',text:'Press H for all controls. Press I, then Things to do, to see every game and place. Try Valley Tour too: 12 short games.'}
+  ]
+  chat(pages[0].title,pages[0].text,null,{pages})
  }
 }
 function act(n){
@@ -812,6 +829,14 @@ function step(dt,render=true){
  // while it shows, hold it and show it again after the player comes back.
  if(flash?.today&&(ctx.modal||stage||ctx.radioOpen||tour.open||ctx.intro||saved)){todayToast=flash.text;flash=null}
  if(todayToast&&!ctx.stage&&!ctx.modal&&!ctx.radioOpen&&!tour.open&&!ctx.intro&&!saved){todayFlash(todayToast);todayToast=''}
+ // After the first story, offer Valley Tour once. The save is not changed.
+ if(!ctx.intro&&!saved&&!stage&&!activity&&!ctx.modal&&!ctx.radioOpen&&!s.flags.tourOffer&&Object.keys(s.show?.seen||{}).length){
+  s.flags.tourOffer=true;save()
+  chat('Try Valley Tour?','12 short games, each with a verse. Your save is not changed.',null,{actions:[
+   {label:'Try a Valley Tour game',fn:()=>ctx.tour()},
+   {label:'Not now',fn:()=>close()}
+  ]})
+ }
  if(confetti.length){
   for(const p of confetti){p.life-=dt;p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt}
   confetti=confetti.filter(p=>p.life>0&&p.y<790)

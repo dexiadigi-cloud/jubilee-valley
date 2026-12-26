@@ -75,7 +75,8 @@ export function outside(ctx){
   cx=s.x;cz=s.z;near=null;walk=0;trail=[]
  }
  warp()
- const aim=new T.Vector3()
+ const aim=new T.Vector3(),guideF=new T.Vector3(),guideV=new T.Vector3()
+ let goalGuide=null
  function syncFriends(list){
   const live=new Set()
   for(const p of list||[]){
@@ -315,7 +316,14 @@ export function outside(ctx){
    const pulse=.5+.5*sin(t*2.6)
    goalRing.scale.setScalar(.94+.12*pulse);goalRing.material.opacity=.52+.3*pulse
    goalBeam.material.opacity=.16+.14*pulse
-  }else beaconGoal.visible=false
+   // Screen direction for the HUD goal arrow when the ring is off screen.
+   camera.getWorldDirection(guideF)
+   guideV.set(goalSite.x-camera.position.x,gy+1.2-camera.position.y,goalSite.y-camera.position.z)
+   const behind=guideV.dot(guideF)<0
+   aim.set(goalSite.x,gy+1.2,goalSite.y).project(camera)
+   const nx=behind?-aim.x:aim.x,ny=behind?-aim.y:aim.y
+   goalGuide={x:640+640*nx,y:360-360*ny,on:!behind&&abs(aim.x)<.72&&abs(aim.y)<.62}
+  }else{goalGuide=null;beaconGoal.visible=false}
   if(s.projects.orchard)orchards.forEach(([a,b],i)=>candidate(a,b,2.3,s.apples[i]===s.day?'Check tree':'Pick an apple','apple',i,'apple'))
   farmplots.forEach(([a,b],i)=>{
    let planted=s.crops[i],ready=planted&&planted<s.day
@@ -338,5 +346,5 @@ export function outside(ctx){
    if(!catchNote)ctx.toast('Get closer to a critter, then swing.')
   }
  }
- return {scene,camera,map,can,folk,player,project,update,warp,net,syncFriends,jump,get jumping(){return jumping},get friends(){return friends},get yaw(){return yaw},get catchNote(){return catchNote},setZoom(d,smooth=false){desiredZoom=max(.681,min(1.375,desiredZoom+d));if(!smooth)zoom=desiredZoom},get near(){return near},get zone(){return task},get time(){return t}}
+ return {scene,camera,map,can,folk,player,project,update,warp,net,syncFriends,jump,get jumping(){return jumping},get friends(){return friends},get yaw(){return yaw},get catchNote(){return catchNote},setZoom(d,smooth=false){desiredZoom=max(.681,min(1.375,desiredZoom+d));if(!smooth)zoom=desiredZoom},get near(){return near},get zone(){return task},get goalGuide(){return goalGuide},get time(){return t}}
 }

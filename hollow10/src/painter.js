@@ -1,4 +1,5 @@
-import {panel,txt} from './ui.js'
+import {panel,txt,rawTxt} from './ui.js'
+import {tr} from './i18n.js'
 import {arrival} from './arrival.js'
 export const ink='#432737',cream='#fff3cf',green='#127662',gold='#ffd258',teal='#46c59e'
 export function rect(c,x,y,w,h,color,r=0,b=null,s=2){
@@ -16,13 +17,15 @@ export function line(c,coords,co,width){
  c.beginPath();for(let i=0;i<coords.length;i+=2)c.lineTo(coords[i],coords[i+1]);c.strokeStyle=co;c.lineWidth=width;c.stroke()
 }
 export function wrap(c,text,x,y,max,size=26,col=ink,spacing=size*1.2){
+ // Translate the whole sentence first, so Spanish keys match before wrapping.
+ text=tr(String(text))
  let words=text.split(' '),buf=''
  c.font=size+'px Body'
  for(let word of words){
-  if(c.measureText(buf+' '+word).width>max){txt(c,buf,x,y,size,col,'left','Body');buf='';y+=spacing}
+  if(c.measureText(buf+' '+word).width>max){rawTxt(c,buf,x,y,size,col,'left','Body');buf='';y+=spacing}
   buf=buf?buf+' '+word:word
  }
- txt(c,buf,x,y,size,col,'left','Body');return y
+ rawTxt(c,buf,x,y,size,col,'left','Body');return y
 }
 function star(c,x,y,s,col=cream){
  c.save();c.translate(x,y);c.scale(s,s)

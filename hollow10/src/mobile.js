@@ -245,15 +245,29 @@ export function handheld(ctx,renderer,autoWidth,canvas,pointers,hit,reset){
    header(['pinball','flight'].includes(name)?'':label)
    if(isMine&&!f.amber&&!lens)controls(H-155,103,f.actionLabel)
   }else if(name==='chat'){
-   const u=ctx.modal
+   const u=ctx.modal,acts=u.actions?.length?u.actions:null
    const fs=min(32,max(25,H*.031)),lines=Math.ceil(u.text.length*fs*.55/580)
-   const h=min(H-64,max(330,225+lines*fs*1.29))
+   const h=min(H-64,max(acts?470:330,(acts?430:225)+lines*fs*1.29))
    shade(c,H-h-150,150+h,'#211b3600','#211b3690')
    face(c,26,H-h,668,h-32,paper,52,8)
    txt(c,u.title,75,H-h+70,41,pine,'left')
+   if(u.pages?.length)txt(c,(u.i+1)+' of '+u.pages.length,640,H-h+70,24,pine,'right','Body')
    wrap(c,u.text,76,H-h+140,560,fs,dusk,fs*1.23)
-   disk(c,613,H-106,39,'next',honey)
-   tap(0,0,720,H,ctx.choose)
+   if(acts){
+    const by=H-32-2*72-18
+    face(c,70,by,580,72,acts.length>1?honey:pine,36,4)
+    txt(c,acts[0].label,360,by+37,min(30,760/Math.max(8,acts[0].label.length)),acts.length>1?dusk:paper)
+    tap(60,by-6,600,84,acts[0].fn)
+    if(acts.length>1){
+     const by2=H-32-72-12
+     face(c,70,by2,580,72,paper,36,3)
+     txt(c,acts[1].label,360,by2+37,30,dusk)
+     tap(60,by2-6,600,84,acts[1].fn)
+    }
+   }else{
+    disk(c,613,H-106,39,'next',honey)
+    tap(0,0,720,H,ctx.choose)
+   }
   }else if(name==='photo'){
    const u=ctx.modal
    shade(c,H-328,222,'#19152e00','#19152e7d')

@@ -996,3 +996,42 @@ Owner chose items 2, 5, 11 and 12 of the ranked next-steps list.
   a first pack, and the open choices (verse master source, new clay-toy art,
   price). No pack content is added yet: the 30 stories, 12 tour stops and 56
   Bible references are unchanged.
+
+## 27. First 20 minutes: one clear goal and a step-by-step welcome (26 December 2026)
+
+Owner asked how the first 20 minutes feel for a new player, then chose the
+recommended fixes. The first day now gives one call at a time.
+
+- **One clear goal at minute one.** On Day 1, while a first-day step is still
+  open, the wide HUD and the phone HUD hide the gold “A story is ready · At the
+  Meeting House” hint and the “Verse for today” card. The goal pill and the
+  first-day steps are the only calls. The hint and the verse return when the
+  four steps are done, or on Day 2 at the latest. Old saves and later days are
+  unchanged.
+- **Step-by-step welcome.** The single long welcome chat is now three short
+  cards, one idea per card: (1) walk and jump, follow the gold ring and arrow;
+  (2) go to the Story Hall: press M for the map, press C outdoors for a story,
+  or pick The Story Hall and press E at its doors (touch: map button, pick The
+  Story Hall, tap Travel here, tap A); (3) more to do: H for controls, I then
+  Things to do, and Valley Tour with 12 short games. The chat card shows
+  “1 of 3”; Space, E, click or tap steps to the next card. Spanish keys are in
+  `es.json`. `wrap()` in `painter.js` now translates the whole sentence before
+  it wraps, so phone cards also show Spanish.
+- **Early Valley Tour offer.** After the first Story Hall story, and once per
+  save (`flags.tourOffer`), a card asks “Try Valley Tour?” with “12 short
+  games, each with a verse. Your save is not changed.” Buttons: **Try a Valley
+  Tour game** and **Not now** (Esc also closes). Wide card in `menus.js`;
+  phone buttons in `mobile.js`. Space or click on the card starts the tour.
+- **Plain where-to-go wording.** Every “Up next” direction in `today.js` now
+  uses the stop name on the county rail map: “Press M, pick Popcorn Cart, and
+  press E.” The Story Hall keeps “Press C outdoors” first. The fallback still
+  reads “Press M for the map, choose <place>, and press E at the door.”
+- **Off-screen goal arrow.** When the gold ring of the “Up next” place is off
+  screen, the wide HUD draws a gold arrow on a clean screen edge that points to
+  it. It pulses, and a click opens the county rail map at that stop. Its
+  direction is in `world.goalGuide`; it hides in Valley Tour and when the ring
+  is on screen. The phone keeps its Up next card with the map button.
+- **Prayer step wording.** The Today faith step now reads “Press I, open
+  Meeting House, and pick Prayer.” (Spanish in `es.json`).
+- **Spanish.** All 36 new or changed strings are in `es.json` (welcome cards,
+  tour offer, rail-map directions, prayer step).
