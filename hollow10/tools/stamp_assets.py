@@ -19,6 +19,8 @@ import subprocess
 import sys
 import tempfile
 
+FORCE = '--force' in sys.argv
+
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / 'assets' / 'art'
 MUSIC = ROOT / 'assets' / 'music'
@@ -34,17 +36,19 @@ COMMENT = ('Made locally on a Mac with the ACE Music V1 Flash model in December 
 WEB = 'https://jubilee-valley.pages.dev/use.html'
 
 # File -> track name (the names in CREDITS.md).
+# Matches the 24 December trim table: prompt 4 (Market Row) is hall.mp3 and
+# prompt 10 (Beacons & Lamplight, live-show swing) is stage.mp3.
 TRACKS = {
     'title.mp3': 'Jubilee Valley',
     'porch.mp3': 'The Last Train Home',
     'town.mp3': 'Valley Road',
-    'stage.mp3': 'Market Row',
+    'hall.mp3': 'Market Row',
     'night.mp3': 'Firefly Nights',
     'lake.mp3': 'Stillwater Lake',
     'coast.mp3': 'Gullwing Coast',
     'race.mp3': 'Harvest Hill',
     'mine.mp3': 'Salt Mine',
-    'hall.mp3': 'Beacons & Lamplight',
+    'stage.mp3': 'Beacons & Lamplight',
 }
 XMP_HEADER = b'http://ns.adobe.com/xap/1.0/\x00'
 
@@ -102,7 +106,7 @@ def stamp_jpg(path):
 
 def stamp_mp3(path):
     data = path.read_bytes()
-    if has_mark(data):
+    if has_mark(data) and not FORCE:
         return False
     title = TRACKS.get(path.name, path.stem)
     with tempfile.TemporaryDirectory() as tmp:
@@ -126,6 +130,8 @@ def main():
     music = sorted(MUSIC.glob('*.mp3'))
     if not art or not music:
         raise SystemExit('No art or music files found under assets/')
+    if FORCE:
+        print('Force mode: every file is re-stamped.')
     n_art = sum(stamp_jpg(p) for p in art)
     n_mp3 = sum(stamp_mp3(p) for p in music)
     print(f'Stamped {n_art} of {len(art)} pictures (XMP) and {n_mp3} of {len(music)} tracks (ID3).')

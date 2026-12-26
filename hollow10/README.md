@@ -78,10 +78,13 @@ screen can load a journal file instead. Old Smoove Hollow saves are not read.
 The game plays music two ways.
 
 * **Rendered tracks.** Ten original instrumental MP3s sit in `assets/music/`:
-  `title.mp3` (title and main theme), `porch.mp3` (Porch Sing), `town.mp3`
-  (walking in town), `hall.mp3` (Lamplight Hall), `night.mp3`, `lake.mp3`,
-  `coast.mp3`, `race.mp3` (Harvest Hill race), `mine.mp3` (Salt Mine) and
-  `stage.mp3` (the story end). `src/music.js` maps each music slot to its file.
+  `title.mp3` (Jubilee Valley, title and main theme), `porch.mp3` (The Last
+  Train Home, Porch Sing), `town.mp3` (Valley Road, walking in town), `hall.mp3`
+  (Market Row, shops and town buildings), `night.mp3` (Firefly Nights),
+  `lake.mp3` (Stillwater Lake), `coast.mp3` (Gullwing Coast), `race.mp3`
+  (Harvest Hill race), `mine.mp3` (Salt Mine) and `stage.mp3` (Beacons &
+  Lamplight, the live show at the story end). `src/music.js` maps each music
+  slot to its file.
   Porch Sing plays `porch.mp3` while the band waits; the clap-along set keeps
   the synth clock so the beats stay in time. `build.py` copies the MP3s to
   `../music/` beside the built page, and the offline cache stores them. If a

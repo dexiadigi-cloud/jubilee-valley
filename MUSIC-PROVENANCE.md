@@ -17,15 +17,16 @@ what proof exists.
   | File | Title | Where it plays |
   | --- | --- | --- |
   | `title.mp3` | Jubilee Valley | Title and main theme |
+  | — | — | File names follow the 24 December 2026 trim table: prompt 4 (Market Row) → `hall.mp3`, prompt 10 (Beacons & Lamplight) → `stage.mp3`. |
   | `porch.mp3` | The Last Train Home | Porch Sing |
   | `town.mp3` | Valley Road | Town walking |
-  | `stage.mp3` | Market Row | Market Row (shops and town buildings) |
+  | `hall.mp3` | Market Row | Market Row, shops and town buildings |
   | `night.mp3` | Firefly Nights | Night |
   | `lake.mp3` | Stillwater Lake | Stillwater Lake |
   | `coast.mp3` | Gullwing Coast | Gullwing Coast |
   | `race.mp3` | Harvest Hill | Harvest Hill race |
   | `mine.mp3` | Salt Mine | Salt Mine |
-  | `hall.mp3` | Beacons & Lamplight | Lamplight Hall |
+  | `stage.mp3` | Beacons & Lamplight | The story end and the On Air show (live-show swing, 125 bpm) |
 
 ## The model licence (as recorded in CREDITS.md)
 

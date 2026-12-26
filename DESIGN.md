@@ -970,7 +970,13 @@ Owner chose items 2, 5, 11 and 12 of the ranked next-steps list.
   made locally on a Mac with the ACE Music V1 Flash model, with no acemusic.ai
   account or plan, so the web-site Free-plan limit does not apply. New
   `MUSIC-PROVENANCE.md` records the facts and what to keep; no prompt log
-  exists.
+  exists. Correction the same day: the first stamp swapped two titles. The
+  24 December trim table (prompt 4 → `hall.mp3`, prompt 10 → `stage.mp3`) and
+  the durations show `hall.mp3` is Market Row (53.2 s, ~117 bpm) and
+  `stage.mp3` is Beacons & Lamplight (61.2 s, ~125 bpm). The game wiring was
+  already right (`market` and shops use slot `hall`; `stage` and `onAir` use
+  slot `reunion`). The titles in `stamp_assets.py`, the ID3 tags and
+  `MUSIC-PROVENANCE.md` are corrected; `stamp_assets.py --force` re-stamps.
 - **Accessibility finish (item 11).** With Large text on, the remaining
   measuring code now scales with `textScale()` so labels wrap and centre at
   the drawn size: `guide.js` (centered note, place/time label),
