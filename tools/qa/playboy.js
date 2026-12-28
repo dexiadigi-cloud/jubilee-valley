@@ -152,8 +152,8 @@
     game.ctx.open('faith',{page:'hymns'});step(5);r.hymns=game.ctx.modal?.page
     game.ctx.open('faith',{page:'verses'});step(5);r.verses=game.ctx.modal?.page
     game.ctx.close();step(4)
-    // Back outside: no Grace story pops up at the door. It waits for a short
-    // walk and a few seconds, then opens on its own.
+    // Back outside: no Grace story pops up at the door or on the walk. The
+    // HUD hint card opens the waiting story.
     r.outside={modal:game.ctx.modal?.name||null,page:game.ctx.modal?.page||null,scene:game.ctx.modal?.scene||null}
     let walked=0
     for(const k of ['KeyS','KeyW','KeyD','KeyA']){
@@ -166,6 +166,8 @@
     }
     for(let i=0;i<180&&!game.ctx.modal;i++)step(1)
     r.graceAuto={modal:game.ctx.modal?.name||null,page:game.ctx.modal?.page||null,scene:game.ctx.modal?.scene||null,walked:+walked.toFixed(1)}
+    r.letterHint=game.storyHint?game.storyHint():null
+    if(r.letterHint){game.ctx.open('faith',{page:'story',scene:r.letterHint});step(5)}
     let sp=0
     while(game.ctx.modal&&sp<16){fire('Space');step(2);sp++}
     r.outsidePresses=sp

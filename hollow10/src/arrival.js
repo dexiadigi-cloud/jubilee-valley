@@ -277,7 +277,8 @@ export function arrival(ctx,c,mobile){
   dock(ctx,c,true,H,tap)
   // Small helpers sit in a row just above the Share row.
   {
-   const by=H-min(248,H*.188),dh=min(106,max(75,H*.083)),ty=max(by+(H-by)*.566,by+82),rowY=ty-dh/2-46
+   // Sit the small helpers just above the Share row, never on the Move in button.
+   const by=H-min(248,H*.188),dh=min(106,max(75,H*.083)),tourY=by-dh*.55-52,rowY=tourY-39-46
    restoreButton(ctx,c,tap,true,250,rowY-56,290,46)
    langButton(ctx,c,tap,true,618,rowY-56,176,46)
    // A round help button sits in the free spot on the left of that row.

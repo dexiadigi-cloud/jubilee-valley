@@ -385,11 +385,10 @@ export function nextStory(s){
  }
  return null
 }
-// A grace scene after the first "letter" never opens on its own. The HUD
+// No grace scene opens on its own, including the first "letter". The HUD
 // shows a small hint and the player opens it at the Meeting House.
 export function readyStory(s){
- const id=nextStory(s)
- return id&&id!=='letter'?id:null
+ return nextStory(s)||null
 }
 
 export function giveNeed(s,id){

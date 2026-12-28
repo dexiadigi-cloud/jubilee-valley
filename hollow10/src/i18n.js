@@ -73,6 +73,8 @@ function pattern(text){
  if((m=/^Hop off at (.+)$/.exec(text)))return 'Bájate en '+tr(m[1])
  if((m=/^Three simple steps for Day (\d+)\. You can do them in any order\.$/.exec(text)))return 'Tres pasos sencillos para el Día '+m[1]+'. Puedes hacerlos en cualquier orden.'
  if((m=/^Three simple steps for Day (\d+)\.$/.exec(text)))return 'Tres pasos sencillos para el Día '+m[1]+'.'
+ if((m=/^Tap the map button at the top\. Pick (.+), then tap Travel here\. Tap A( at the gate| at the door)?\.$/.exec(text)))return 'Toca el botón del mapa arriba. Elige '+tr(m[1])+', toca Viajar aquí y luego toca A'+(m[2]?(m[2]===' at the gate'?' en la entrada.':' en la puerta.'):'.')
+ if((m=/^Tap the map button at the top\. Pick (.+), then tap Travel here\. Tap Cast\.$/.exec(text)))return 'Toca el botón del mapa arriba. Elige '+tr(m[1])+', toca Viajar aquí y luego toca Lanzar.'
  if((m=/^Page (\d+) of (\d+)$/.exec(text)))return 'Página '+m[1]+' de '+m[2]
  if((m=/^Next: (.+)$/.exec(text))){const q=tr(m[1]);if(q!==m[1])return 'Siguiente: '+q}
  if((m=/^Give (\d+) talents?$/.exec(text)))return 'Dar '+m[1]+(m[1]==='1'?' talento':' talentos')

@@ -53,7 +53,7 @@ export function outside(ctx){
  beacon.add(halo)
  let trail=[]
  const friends=new Map()
- let yaw=-.26,walk=0,t=0,zoom=1,desiredZoom=1,cx=s.x,cz=s.z,near=null,task=null,jumping=false,jumpY=0,jumpV=0,inputMove=false
+ let yaw=-.26,walk=0,t=0,zoom=1,desiredZoom=1,cx=s.x,cz=s.z,near=null,task=null,jumping=false,jumpY=0,jumpV=0,inputMove=false,trainStart=null
  function jump(){
   if(ctx.intro||jumping)return
   if(!s.flags.jumped)s.flags.jumped=true
@@ -240,7 +240,12 @@ export function outside(ctx){
    b.g.visible=dx<34&&dz>-36&&dz<14&&(intro?dz<0:!blocked)
   }
   porches(t,false)
-  map.train.position.x=-70+(t*6.61+44)%210
+  // Hold the Jubilee Express off the start path until the child has walked,
+  // so the train does not hide the first view of the valley.
+  if(intro)trainStart=null
+  else if(trainStart===null&&s.flags.moved)trainStart=t
+  const trainT=trainStart===null?0:t-trainStart
+  map.train.position.x=-70+(trainT*6.61+44)%210
   map.train.visible=(!ctx.portrait||z>3.6||z<-9)&&(abs(z-10.35)>1.45||abs(map.train.position.x-4-x)>6.7)
   beacon.visible=!!s.flags.light;beacon.rotation.y=t*1.47;map.water.position.x=.32*sin(t*.9);map.ducks.position.x=-41+3*sin(t*.36);map.ducks.rotation.y=1.5*cos(t*.36)
   for(let [m,a,b,j] of map.smoke){

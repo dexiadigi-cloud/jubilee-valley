@@ -1952,3 +1952,332 @@ Build: `python3 build.py` → `Jubilee-Valley.html` 2,927,994 bytes, cache
   hills, houses, trees and flowers. No console errors. No full playtest was
   run (owner's rule). Not viewed: live page after deploy (the local build and
   the live page are the same bytes), phone view of the drive.
+
+
+## Full playtest: one new girl player (27 December 2026)
+
+Owner asked for one great playtest of the entire game as a new player.
+Build: `Jubilee-Valley.html` 2,959,705 bytes (25 December 2026), cache
+`c1a024302e`. No game code was changed for this pass; only
+`tools/qa/campaign.js` was patched so it presses Esc on the new Valley Tour
+card after the first story.
+
+**Player.** Mia, age 9, first time, new save, Girl look. She is a scripted
+persona (temp scripts, deleted) plus the full campaign route
+(`tools/qa/campaign.js`), not a real child. Runs: headless Chrome 1280 × 720,
+a phone viewport 390 × 844 (touch), a Spanish text-coverage check and the
+campaign route. Audio was muted and could not be heard; no real phone,
+printer, gamepad or second computer was used.
+
+### How the day went
+
+1. **Title and look.** Started on “Character: Boy ›”. Clicking it opened the
+   Wardrobe (not a quick look cycle). `S` picked the Look row, `D` set
+   `girl`, hair went to Braids; Esc closed; the title read “Character: Girl ›”
+   and the first press started the game as `girl`. A “Now playing as a girl.”
+   toast was still on screen over the first welcome card.
+2. **Welcome cards.** Three short cards: (1) “Welcome to Jubilee Valley / Use
+   W A S D to walk. Press Space to jump. Follow the gold ring and arrow.”;
+   (2) “Go to the Story Hall / Press M for the map. Press C outdoors for a
+   story. Or pick The Story Hall on the map, then press E at its doors.”;
+   (3) “More to do / Press H for all controls. Press I, then Things to do, to
+   see every game and place. Try Valley Tour too: 12 short games.” Space
+   closed the last one, and the saved look was `girl`.
+3. **First HUD.** Goal pill “Visit the Story Hall”, “Your first day” card
+   with four steps, gold arrow at the right edge (it clicks open the map).
+   Walked `W`, jumped with nothing near, and said hello to Bram (2 presses,
+   friend 1). The “A story is ready” card stayed hidden while the first-day
+   steps were open. Note: right after the welcome card closed, the Jubilee
+   Express drove across the foreground track and hid the player (see issue 7).
+4. **Journal.** `I` opened “Miner’s journal” with an “Up next” card (goal name,
+   place and keys), Valley memories 0/12, tabs County / Night shift /
+   Keepsakes / Today, and buttons for Meeting House, Valley Tour, Things to
+   do, Save file, Load file, Wardrobe, Profile A and New game. `A`/`D`
+   switched tabs and the journal reopened on the last tab. `W`/`S` focus
+   rings cover 8 places and skip “Things to do” (issue 2). Today cards and
+   Save file row overlap on this tab (issue 3).
+5. **Map and quick travel.** `M` opened “County rail” on Home (01 of 39).
+   `S` × 3 picked The Story Hall, Space travelled there (player at 500, −2.8),
+   the gold arrow offered “Visit the Story Hall” and the E prompt worked.
+   The Market Square map showed two overlaps (issue 6).
+6. **Story Hall.** Space at the doors opened the lobby: 30 cards, “Try this
+   one next: Creation”. Space played *Creation* (Genesis 1:1) with the
+   read-along line; `N` toggled notes; `P` made the print sheet; Space moved
+   to *The fall* (Romans 6:23); `M` went to the lobby; Esc closed the Hall.
+   Seen 2. In the lobby after two stories the hint said “Try this one next:
+   Noah and the ark” but Space read *Creation* again (issue 1). `G` (“Pick
+   for me”) then read *Noah and the ark*, seen 3, and the 3-story reward paid
+   +60 talents (80 → 140).
+7. **Valley Tour offer and a stop.** As soon as the Hall closed the “Try
+   Valley Tour?” card appeared: “12 short games, each with a verse. Your
+   save is not changed.” with “Try a Valley Tour game” / “Not now”. Space
+   took the first choice and opened the Valley Tour grid (12 stops, 0 / 12;
+   “Your save is not changed.”). Space entered stop 01 “Salt of the Earth”
+   (`mine` in tour mode); Esc left the stop back to the grid; Space listed the
+   stops; Esc closed the tour to the valley. The gold goal arrow was hidden
+   in the grid and stop. Save before and after differed only in `hour` (the
+   clock ticked while the card sat open); money 80, stories 2 and day 1 were
+   the same. The card shows only once (`flags.tourOffer`).
+8. **The Letter.** The goal moved to “Meet Caleb the blacksmith” and the HUD
+   showed the “A story is ready” card. Clicking the card opened the Letter on
+   the story page: 3 pages, 4th press ended the scene back on the story page
+   (`faith.story.letter` 1), the story card left the HUD and the next hint
+   was `loaf`. No grace scene opened on its own after a 5.9-unit walk.
+9. **Meeting House.** `M` → The Story Hall, `W W A` → Meeting House, Space
+   travelled, Space at the doors → hub (after closing the Letter with Esc).
+   Gave 25 talents for forty suppers (140 → 115); the prayer editor opened,
+   saved 1 prayer and closed; worship went through 4 steps and finished on
+   Day 1; fruit, grown-ups, hymns and verses pages all opened; `P` on
+   grown-ups printed the progress sheet (3,576 characters) and `W` printed
+   Week 1 (1,205 characters), `D` moved to week 2, `H` opened the guide.
+   Martha later said her thank-you line (2 presses, `needThanks_supper`).
+   If the Letter was closed with the X instead of Esc, the Hall door opened
+   the Grace story page instead of the hub (issue 8).
+10. **Album and coloring.** Photo studio opened, one postcard saved (Market
+    Square, Day 1), studio closed itself. In the album `P` printed the album
+    (732 characters), `W` the week sheet (1,421), `C` opened the coloring
+    picker with the clay picture of Creation, and Space printed the coloring
+    page with the black-and-white outline picture (`<img>`, 47,267
+    characters). A first test script saw the blank “Draw the story here” box
+    because it ran without yielding while the pictures were still loading;
+    run line by line, the picture came out. Not a game fault.
+11. **Family night, gift, kitchen, train, rescue.** Family night: 6 steps
+    0 → 5, `P` printed the night sheet, 1 night saved for Day 1. Gift box:
+    +22 on Day 1 and +29 on Day 2. Valley Kitchen apple pie: 5 presses, +20
+    and a postcard. Jubilee Express: `D` to Cedar Falls, Space hopped off,
+    ride 1, +20 and a postcard. Lantern Rescue: adopted Pip (free), 3 of 3
+    fetches inside the green ring, bond 2.
+12. **Wardrobe, sleep, Day 2.** Wardrobe opened from the journal; hair
+    changed with `D`. Cabin → Sleep until 8 AM: Day 2 at 8:02, back in the
+    valley; saved record: Day 2, look `girl`, 3 postcards, 1 prayer, 1
+    friend, 177 talents, `show.seen` 5; Day 2 gift gained 29; hint still
+    `loaf`. Ended the day with 177 talents.
+13. **Stage sweep.** All 34 activities entered and given a short key burst:
+    0 errors. `smith` closed after 10 frames because the burst finished his
+    first task and moved to the next one (normal task chain); `deep` opened
+    its normal lift chat. `outside` had no page open after the Meeting House
+    and no grace pop-up.
+14. **Campaign route.** From a new save with real keys: read *Creation* →
+    Esc on the Valley Tour card (“Not now”, recorded once) → accept Caleb’s
+    work order → solve Enoch’s lens and dig 6 coal (9 banked) → win the
+    popcorn reel with 41 pops → forge the lantern (coal 9 → 4) → the
+    premiere, deed and `show.premiereDay` 1. All checks passed (`ok: true`,
+    `errors: []`). Final state: Day 1, 135 talents, 4 coal, 1 story. Goal
+    after the premiere: “Hear another story”.
+15. **Phone (390 × 844 touch).** Title: “Character: Boy ›”, Radio, Load,
+    Share / For parents / Send feedback, Valley Tour “12 short games”,
+    “Move in ›”, bottom row Shadow Vale / Flight / Stories. The three welcome
+    cards show the touch words: “Tap and drag on the left side to walk. Tap A
+    to talk or use. Follow the gold ring and arrow.” / “Tap the map button at
+    the top. Pick The Story Hall, then tap Travel here. Tap A at its doors.” /
+    “Tap ? for all controls. Open Things to do to see every game and place.
+    Try Valley Tour too: 12 short games.” The phone HUD now shows the “Visit
+    the Story Hall” goal pill under the day chip, plus Radio, map and pocket
+    buttons, the joystick and the net button. Today page cards are now tight
+    (the old “tall cards” note is fixed), but the list still uses keyboard
+    words (issue 4). Map opens on the Jubilee tab with the A–Z button, Home
+    panel, “Shadow Vale ›” and “Travel here”. After a first story the same
+    “Try Valley Tour?” card appears with two stacked buttons (“Try a Valley
+    Tour game” on top, “Not now” below). The tour grid is a 3 × 4 card grid
+    with “Tap a stop to play. Exit it to come back here.”
+
+### Fun rating
+
+**Fun: 8/10** (new girl, first session). This is the tester’s summed rating
+from the run, not a quote from a real child.
+
+Best moments: the first 30 seconds (three tiny welcome cards, a clear goal
+pill, a gold arrow that opens the map, and one Space on the map puts you at
+the Story Hall doors); the Story Hall film of *Creation* with notes and the
+read-along line; the “Try Valley Tour?” card arriving right after the first
+story with the promise that the save is not changed; the Valley Tour grid
+(it is the best-looking screen in the game) and the Salt of the Earth stop;
+Pip catching the ball; the kitchen, gift and train quick wins.
+
+Least fun: the lobby pointing to “Noah and the ark” while Space reads
+*Creation* again; being told by the welcome card to open Things to do with
+the keyboard and then not being able to select it in the journal; the
+third Today card being cut by the Save file row; the train covering the
+player in the first seconds.
+
+### What worked well
+
+- **New opening is much better than 23 December.** The three welcome cards
+  are short and on wide and phone they name the exact keys or taps; the first
+  HUD has the goal pill, the four-step card and the gold arrow; the arrow
+  click opens the map; map travel to The Story Hall lands next to its door
+  with the goal lit; the goal chain moves on by itself (Visit the Story
+  Hall → Meet Caleb the blacksmith → and in the campaign to Hear another
+  story). The 23 December issues “title always says THE VALLEY TOUR”,
+  “phone welcome is keyboard-only”, “phone HUD hides the next step”, “Today
+  toast over open pages”, “Letter interrupts the first walk” and the tall
+  phone Today cards are all fixed in what I saw.
+- **Look and Wardrobe.** “Character: … ›” opening the Wardrobe is clear; the
+  Girl look is consistent in title, valley, cabin, menu portraits and the
+  Welcome card; the look was saved as `girl`.
+- **Story Hall.** 30 readable cards, the film, notes on/off, print, next/back,
+  read-along, seen count, the +60 three-story reward and Esc to leave all
+  work. The lobby hint and “Pick for me” work when used with G.
+- **Valley Tour.** Offer card once, save unchanged (only the clock moved),
+  goal arrow hidden in the grid and stop, entering a stop and coming back to
+  the grid and out to the valley all work on wide; the phone offer card has
+  two clean stacked buttons and the tour grid is readable at 390 px.
+- **Letter and Meeting House.** The HUD story card opens the Letter (not the
+  Letter by itself), 3 pages, ends cleanly; giving, prayer editor, worship,
+  pages, grown-ups prints, week sheet, guide and Martha’s thanks all work.
+- **Day loop and activities.** Photo, album prints, coloring print with a
+  real outline picture, family night, gift (+22, +29), kitchen, train,
+  rescue, sleep to Day 2 keeping every counter, and all 34 activities
+  entered with no console errors.
+- **No console errors or exceptions** in the persona run, campaign run,
+  Spanish check, coloring probe, wide tour (23 shots) and phone tour (11
+  shots).
+
+### Issues found (ranked)
+
+1. **The Story Hall lobby Space reads the wrong story after two stories.**
+   Lobby hint: “Try this one next: Noah and the ark”, the highlight and the
+   “Space Read story 01” button still point at *Creation*. Pressing Space
+   plays *Creation* again, `seen` stays 2 and no reward is paid. `G` (“Pick
+   for me”) reads the named next story and pays the +60 at 3 stories. Cause:
+   `lobby()` in `cinema.js` leaves the old `active` card selected; the
+   default action reads `active` instead of `nextUnseen()`. A child following
+   the hint repeats a story. Fix: when the lobby opens (and after a story),
+   set the selection to `nextUnseen()` (or make Space read that when the
+   highlighted card is already seen).
+2. **“Things to do” cannot be reached by keyboard, and the welcome card
+   sends you there.** Welcome card 3 says “Press I, then Things to do, to see
+   every game and place.” In the journal, `W`/`S` cycles 8 focus spots (Up
+   next, Meeting House, Valley Tour, Save file, Load file, Wardrobe, Profile,
+   New game) and “Things to do” has no focus ring and no key shortcut
+   (`menus.js` line 168). Only a mouse click opens it. It also sits across
+   the bottom border of the left panel. Fix: add it as focus slot 8 (or a
+   `T` key) and draw its ring; nudge it up inside the panel.
+3. **Journal Today tab: the third card runs under the Save file row.** At
+   1280 × 720 card 3 “Hear a Bible story” is overlapped by the “Save file” /
+   “Load file” buttons, so its bottom border is cut. Cards 1 and 2 are fine.
+   Fix: make the Today card a little shorter or start it higher, or move the
+   action row down.
+4. **Phone Today list uses keyboard words.** On the 390 × 844 phone the
+   three Today cards read “The Story Hall · Press C outdoors, or press M,
+   pick The Story Hall, and press E.”, “Press I, open Meeting House, and pick
+   Prayer.” and “Press C outdoors, or walk to the Story Hall.” The welcome
+   cards on the same phone correctly say Tap. Fix: touch wording in
+   `todayList()` (and Spanish entries), as was done for the welcome cards.
+5. **Phone title overlaps.** The “Español” pill sits on top of the right end
+   of the yellow “Move in ›” button, and the “Co-op Valley” pill sits on the
+   rabbit’s arm/body. The bottom row and the rest are clear. Fix: move
+   Español next to the “?” button or under Move in, and lift Co-op Valley to
+   a clear corner.
+6. **Map: the quest tracker covers The Story Hall label, and the Shadow Vale
+   pill covers the Valley Tour button.** After travel to The Story Hall, the
+   Market Square map shows the dark “Meet Caleb at the forge” tracker card
+   (Lost lens / Golden reel / 0 / 5 coal) on top of the “The Story Hall”
+   icon label, so only part of the name shows; the tracker also appears
+   before Caleb has given the work order. On the Jubilee map the dark “Shadow
+   Vale ›” pill overlaps the right end of the “Valley Tour” button. Fix: dock
+   the tracker in a free corner (or below the map), and keep the Shadow Vale
+   pill clear of the buttons (as was done on the phone title).
+7. **The train passes over the player at the start.** Right after the welcome
+   card closes (about 8:02–8:03 AM) the Jubilee Express rolls across the
+   track in front of the start path: on wide both coach roofs hide the child
+   from the shoulders down, on phone the engine covers most of her. It is
+   only a few seconds, but it is the first view of the valley. Fix: hold the
+   train until the player has taken a few steps, or start the kid farther
+   from the track.
+8. **Meeting House door opens the last faith page if the Letter was closed
+   with the X.** Reading the Letter from the HUD card puts the faith modal on
+   page `story` (scene letter); closing it with X and then pressing E at the
+   Meeting House door opens the Grace story page instead of the hub. Esc
+   from the story page goes to the hub and fixes the memory for next time.
+   Fix: the door always opens the hub, or closing the Letter resets
+   `lastFaithPage` to `hub`.
+9. **“Now playing as a girl.” toast lingers over the first welcome card.**
+   After changing look in the title wardrobe the toast is still up when card
+   1 appears and sits across the card’s lower text area. Minor: dismiss
+   toasts when the welcome card opens.
+
+### Balance notes
+
+- **This run:** 80 talents at start. Day 1: 3-story reward +60 (80 → 140),
+  giving 25 (→ 115), gift +22 (→ 137), kitchen +20 (→ 157), train +20
+  (→ 177). Day 2 gift +29. No zero-payout surprise on this route; all the
+  amounts matched the source and the 23 December table still holds.
+- **What a new player can earn in the first 20 minutes without trying hard:**
+  gift 20+, first kitchen dish 20, first train ride 20, two or three stories
+  (60 at three), and the free tour stops pay nothing but give a verse. Enough
+  for the cheap hats (15–25) or a first tool save (75).
+- **Costs seen in the opening:** none pushed the player below 80 before the
+  first purchase; giving 25 is the only spend the route offered and it is
+  voluntary.
+- **Timing:** three welcome cards + map travel + one 15-second story is
+  about 1 minute of reading; the goal moves to Caleb on its own. The Letter
+  hint waits without opening by itself, which fixed the old interruption.
+- **The Valley Tour does not touch progress:** the save comparison showed
+  only `hour` changed (the clock runs while a card is open). Money, stories,
+  day and flags were identical.
+
+### What the new girl player asked for (ranked)
+
+1. Make the Story Hall lobby read the story it points to next when Space is
+   pressed.
+2. Let the keyboard open “Things to do” in the journal (the welcome card
+   tells you to).
+3. Tidy the journal: keep the third Today card clear of the Save file row,
+   and keep the Things to do button inside the left panel.
+4. Give the phone Today list the same touch words as the welcome cards.
+5. Stop “Español” and “Co-op Valley” covering the Move in button and the
+   rabbit on the phone title.
+6. Keep the map clean: no tracker over The Story Hall label, no Shadow Vale
+   pill over the Valley Tour button.
+7. Let the kid see the valley before the train crosses the path.
+8. Open the Meeting House on its hub every time.
+
+### Checks run for this playtest
+
+- New-player persona run wide (temp script, deleted): opening, welcome cards,
+  HUD, arrow click, journal, map travel, Story Hall film/notes/print, tour
+  offer, tour stop and back, save compare, Letter, Meeting House, photo,
+  album and coloring, family night, gift, kitchen, train, rescue, wardrobe,
+  sleep to Day 2, all 34 stages — 0 errors, 6 prints.
+- Follow-up persona run wide (temp script, deleted): Story Hall lobby after
+  two stories (found issue 1), `G` pick and +60, Letter 3 pages → story page,
+  Meeting House hub, giving, prayer, worship, grown-ups prints (3,576 and
+  1,205 characters), Martha thanks, album prints, coloring picker.
+- Coloring print probe, line by line (temp script, deleted): picker preview
+  showed the clay picture; Space printed the outline sheet (`<img>`, 47,267
+  characters). An earlier synchronous run hit the blank fallback because the
+  pictures were still loading — not a game fault.
+- `tools/qa/run.sh eval campaign.js` (patched for the Valley Tour card):
+  `ok: true`, `errors: []`, Day 1, 135 talents, 4 coal, 1 story, deed and
+  premiere saved, tour offer recorded once.
+- `tools/qa/run.sh eval esqa.js`: no errors; `totalMissing` 28, all proper
+  nouns, tune names, credits or page fragments (“New Britain”, “Nicaea”,
+  “Nettleton”, “Ville du Havre”, “Old 100th”, “Antioch”, “Reina-Valera
+  1909”, “Este dispositivo: computadora”, “Servir: …”); none of the new
+  opening strings.
+- Wide picture tour (temp script, deleted): 23 shots — 0 console errors.
+  Shot: title, wardrobe (boy/girl), welcome 1 and 3, HUD start, journal,
+  journal Today, Today page, map, map pick, Story Hall door/lobby/movie/
+  notes, tour offer, tour grid, tour stop, tour story card, HUD after, Letter.
+- Phone picture tour (temp script, deleted, 390 × 844): 11 shots — title,
+  welcome 1–3, HUD start, Today, map, tour offer, tour grid — 0 errors.
+- Note for the QA tooling: `tools/qa/playboy.js` and `playgirl.js` are stale.
+  They click the title look button at (570, 666) and expect it to cycle the
+  look, but that button now opens the Wardrobe. They were not used for this
+  playtest and need updating before they are trusted again.
+
+### Limits
+
+- Mia is a scripted persona, not a real child; “Fun: 8/10” is the tester’s
+  judgement.
+- One player, English, Girl look, first day plus the start of Day 2 and the
+  campaign route. No Spanish play-through (text coverage only), no second
+  human in co-op, no gamepad, no Lord’s Day by hand.
+- No sound, music or read-aloud by ear; no printer, no real phone. Prints
+  were checked as sheet HTML, not on paper.
+- The phone checks are a 390 × 844 headless viewport with synthetic input;
+  real finger drags, taps on the canvas buttons and touch scrolling in the
+  phone Story Hall lobby and album were not tried this pass.
+- The save from this run was a fresh QA profile; nothing was committed,
+  rebuilt or deployed for this playtest.

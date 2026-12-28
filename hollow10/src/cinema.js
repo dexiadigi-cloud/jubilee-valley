@@ -339,6 +339,8 @@ export function create(ctx){
  function reviewDue(){const r=reviewMap(),d=s.day||1;return Object.keys(r).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<count&&r[i]&&r[i].due<=d).sort((a,b)=>a-b)}
  // The first story not yet read, or -1 when all are seen.
  function nextUnseen(){const seen=q.seen||{};for(let i=0;i<count;i++)if(!seen[i])return i;return -1}
+ // Start the lobby on the story the hint points to, not on story 01.
+ {const first=nextUnseen();if(first>=0)active=first}
  // 'Pick for me' opens an unseen story, or a random one when all are seen.
  function pickStory(){
   if(phase!=='lobby'&&phase!=='award')return
@@ -509,6 +511,8 @@ export function create(ctx){
  }
  function lobby(){
   release();phase='lobby';age=0;showing=0;hidden=false;progress=0;notes=false;rvShow=false
+  // Point the selection and the Space button at the next unseen story.
+  const next=nextUnseen();if(next>=0)active=next
   const r=reviewMap();let added=false
   for(const k of Object.keys(q.seen||{}))if(!r[k]){r[k]={due:(s.day||1)+1,box:0};added=true}
   if(added)ctx.save?.()

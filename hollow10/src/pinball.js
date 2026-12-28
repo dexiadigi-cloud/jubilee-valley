@@ -193,11 +193,11 @@ function cabinet(scene){
    }
    // All type uses actual texture pixels, avoiding browser minimum font size.
    c.scale(1/96,1/96)
-   txt(c,'LANTERN   20,000',0,8,60,'#151c39','center','Fat',14,ink)
-   txt(c,'LANTERN   20,000',0,-3,60,cream,'center','Fat',5,ink)
+   txt(c,'LANTERN BALL   20,000',0,8,54,'#151c39','center','Fat',14,ink)
+   txt(c,'LANTERN BALL   20,000',0,-3,54,cream,'center','Fat',5,ink)
   }else{
-   txt(c,'LANTERN',0,.048,1.21,pink,'center','Title',.26,ink)
-   txt(c,'LANTERN',0,-.08,1.21,gold,'center','Title',.065,cream)
+   txt(c,'LANTERN BALL',0,.048,.86,pink,'center','Title',.26,ink)
+   txt(c,'LANTERN BALL',0,-.08,.86,gold,'center','Title',.065,cream)
   }
   c.restore()
  }
@@ -400,7 +400,7 @@ export function create(ctx){
  function finish(){
   const scored=g.score
   stats.plays++;stats.best=max(stats.best,scored)
-  stats.lastPrize=scored>=20000?85:Math.floor(scored/260)
+  stats.lastPrize=scored>=20000?85:max(5,Math.floor(scored/260))
   ctx.state.money+=stats.lastPrize
   ctx.coop?.teamScore?.('pinball', stats.best, true, scored)
   live=0;ctx.save()
@@ -508,8 +508,8 @@ export function create(ctx){
   c.restore()
   const lx=202,rx=1078
   billboard(lx,92,306,232,gold)
-  word('LANTERN',lx,149,53,pink,'Title',9,ink)
-  word('LANTERN',lx,144,53,gold,'Title',2,cream)
+  word('LANTERN BALL',lx,149,36,pink,'Title',9,ink)
+  word('LANTERN BALL',lx,144,36,gold,'Title',2,cream)
   panel(c,lx-125,179,250,76,'#1c132d','#624055',14,3)
   c.save();glow('#ff613b',10)
   word(String(g.score).padStart(6,'0'),lx,220,58,'#ffce5e')
@@ -604,8 +604,9 @@ export function create(ctx){
    word(g.score>=20000?'Grand lamp!':'Last ball!',640,200,57,gold,'Title')
    word(g.score.toLocaleString('en-US'),640,285,86,cream)
    word(g.hits+' bumper hits   •   '+g.multi+' extra ball'+(g.multi!==1?'s':''),640,360,26,cream,'Body')
-   word('+'+stats.lastPrize+' talents',640,416,44,mint)
-   word('Best  '+stats.best,640,467,28,cream)
+   word('+'+stats.lastPrize+' talents',640,406,40,mint)
+   word('Score ÷ 260, at least 5 talents',640,443,20,cream,'Body')
+   word('Best  '+stats.best,640,480,26,cream)
    word(ctx.touch?'Tap for a rematch   •   Back to leave':'Space to replay   •   Esc to leave',640,529,26,gold)
   }
   if(mode==='couchpass'){

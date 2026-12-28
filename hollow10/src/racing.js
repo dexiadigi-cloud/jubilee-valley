@@ -340,7 +340,7 @@ const gold='#ffca46',brown='#472539',ivory='#fff1cb',teal='#228875'
 function startHud(c,touch,best,lvl,couch=0){
  panel(c,266,43,748,124,brown,'#f3b857',30,5)
  txt(c,'Harvest Hill Mowdown',640,88,51,gold)
- txt(c,'Two laps   •   Motor '+(lvl+1)+'   •   '+(best?'Best '+clock(best):'First prize  $110 + $80 bonus'),640,135,23,ivory,'center','Body')
+ txt(c,'Two laps   •   Motor '+(lvl+1)+'   •   '+(best?'Best '+clock(best):'First prize 110 talents + 80 first win'),640,135,23,ivory,'center','Body')
  if(couch){
   panel(c,410,178,460,46,ivory,brown,20,4)
   txt(c,'Pass the device after your run',640,207,24,brown)
@@ -354,7 +354,7 @@ function startHud(c,touch,best,lvl,couch=0){
 function endHud(c,ctx,p,r,record) {
  panel(c,344,142,592,453,ivory,brown,33,6)
  txt(c,['','Lawn royalty!','Silver on the sod','Bronze trimmings','The lawn won'][p.rank],640,205,52,brown)
- txt(c,rankName[p.rank]+' place    •    +$'+r.lastPrize,640,274,38,teal)
+ txt(c,rankName[p.rank]+' place    •    +'+r.lastPrize+' talents',640,274,38,teal)
  txt(c,'Finish time',405,342,24,brown,'left','Body')
  txt(c,clock(p.finish),875,342,27,brown,'right')
  txt(c,record?'New record!':'Personal best',405,383,24,'#a05228','left','Body')

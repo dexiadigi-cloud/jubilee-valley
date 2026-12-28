@@ -127,7 +127,7 @@ function journal(ctx,c,u){
  const s=ctx.state,checks=badges(s),count=checks.filter(a=>a[1]).length,focus=u.i??0
  frame(ctx,c,'Miner’s journal')
  assets(c,s)
- const nb=action(ctx,c,397,48,178,52,'Neighbors',()=>ctx.open('neighbors'),'secondary',23);if(focus===8)focusRing(c,397,48,178,52,26)
+ action(ctx,c,397,48,178,52,'Neighbors',()=>ctx.open('neighbors'),'secondary',23)
  text(c,'Day '+s.day,703,75,22,110,stone,'right','Body')
  const [title,id]=ctx.goal(),gh=goalHelp(id)
  const hover=ctx.button(75,122,686,113,()=>ctx.open('map',sites.indexOf(site(id))))
@@ -161,15 +161,16 @@ function journal(ctx,c,u){
  text(c,deedLine(s),102,600,18,330,pine,'left','Body')
  const pet=s.pets?.active
  if(pet!=null)text(c,'With '+petName(s.pets,pet)+' the '+petKinds[pet]+' · '+(s.pets.bond?.[pet]||0)+' of 5 hearts',102,572,16,334,pine,'left','Body')
- action(ctx,c,460,558,150,40,'Meeting House',()=>ctx.open('faith'),'secondary',16)
- if(focus===1)focusRing(c,460,558,150,40,22)
- action(ctx,c,616,558,145,40,'Valley Tour',()=>ctx.tour(),'secondary',16)
- if(focus===2)focusRing(c,616,558,145,40,22)
- action(ctx,c,460,604,301,32,'Things to do',()=>ctx.open('todo'),'secondary',15)
+ action(ctx,c,460,540,150,36,'Meeting House',()=>ctx.open('faith'),'secondary',16)
+ if(focus===1)focusRing(c,460,540,150,36,21)
+ action(ctx,c,616,540,145,36,'Valley Tour',()=>ctx.tour(),'secondary',16)
+ if(focus===2)focusRing(c,616,540,145,36,21)
+ action(ctx,c,460,582,301,30,'Things to do',()=>ctx.open('todo'),'secondary',15)
+ if(focus===8)focusRing(c,460,582,301,30,18)
  const tab=u.tab??(u.night?1:0)
  surface(c,781,122,423,524,26)
  tabs(ctx,c,802,141,381,53,['County','Night shift','Keepsakes','Today'],tab,k=>{u.tab=k;u.night=k===1;u.more=false})
- if(tab===3)todayPanel(ctx,c,800,206,385,326)
+ if(tab===3)todayPanel(ctx,c,800,206,385,314)
  else{
   const stats=tab===2?keepsakeRows(s).slice(0,7):journalRows(s,tab===1)
   stats.forEach(([label,num],i)=>{

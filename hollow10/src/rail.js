@@ -144,14 +144,16 @@ function landscape(d){
 }
 function sideNote(ctx,c,d){
  const s=ctx.state,q=s.show
- if(d===3){
-  rect(c,101,480,704,112,'#29213de8',24)
-  text(c,q.premiere?'Premiere complete':q.built?'Ready for the premiere':q.started?'Caleb’s work order':'Meet Caleb at the forge',453,511,25,600,paper,'center')
+ // Work order card. Hidden until Caleb gives the order, and docked in the
+ // empty water at the bottom so it never covers a stop label.
+ if(d===3&&q.started){
+  rect(c,101,538,704,68,'#29213de8',22)
+  text(c,q.premiere?'Premiere complete':q.built?'Ready for the premiere':'Caleb’s work order',124,573,21,290,paper,'left')
   ;[[q.lens,'Lost lens'],[q.reel,'Golden reel'],[q.built||s.coal>=5,q.built?'Coal paid':Math.min(s.coal,5)+' / 5 coal']].forEach(([done,label],j)=>{
-   const x=234+j*219
-   rect(c,x-99,539,198,37,done?'#187765':'#544867',19)
-   if(done)icon(c,'tick',x-72,558,.8,gold)
-   text(c,label,x+(done?9:0),558,20,150,white,'center')
+   const x=452+j*138
+   rect(c,x-63,556,126,30,done?'#187765':'#544867',15)
+   if(done)icon(c,'tick',x-44,571,.7,gold)
+   text(c,label,x+(done?8:0),571,17,110,white,'center')
   })
  }
  if(d===2){
@@ -230,8 +232,8 @@ export function travelMap(ctx,c,u,notes){
  oval(c,1029,271,59,59,['#ecf5df','#fbefd5','#efe9f8','#ffebe2','#ffe9c6'][d])
  emblem(c,p.id,1029,270,1.12)
  text(c,p.name,1029,366,34,308,ink,'center')
- copy(c,broadcastHint(s,p.id)||!ctx.touch&&notes[p.id]||stations[u.i][3],1029,399,306,121,22,stone,'center')
- action(ctx,c,879,518,301,56,'Travel here',ctx.choose)
- action(ctx,c,879,582,301,36,'Valley Tour',()=>ctx.tour(),'secondary',18)
+ copy(c,broadcastHint(s,p.id)||!ctx.touch&&notes[p.id]||stations[u.i][3],1029,392,306,112,22,stone,'center')
+ action(ctx,c,879,512,301,52,'Travel here',ctx.choose)
+ action(ctx,c,879,574,301,34,'Valley Tour',()=>ctx.tour(),'secondary',18)
  footer(ctx,c,[['W / S','District'],['A / D','Stop'],['F','A–Z'],['Enter','Travel'],['M','Close']],'Choose a stop, then tap Travel here.',true)
 }

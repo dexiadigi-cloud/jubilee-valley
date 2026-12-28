@@ -7,7 +7,7 @@ import {available as speechReady,speak,stopSpeech} from './voice.js'
 import {
  NEEDS,need,firstOpenNeed,FESTIVALS,festival,PRAYER_PROMPTS,prayerPrompt,
  LESSONS,lessonForWeek,lessonNumber,HYMN_COPY,HYMN_REFS,CREED,
- STORY_SCENES,scene,sceneUnlocked,nextStory,MEMORY_VERSES,
+ STORY_SCENES,scene,sceneUnlocked,MEMORY_VERSES,
  savePrayer,giveNeed,serveNeed,keepPrayerAnswered,finishService,completeFestival,markVerseLearned,
  isLordDay,daysToLordDay,verseFor,freshFaith,worshipStatus,
  BIBLE_IDS,BIBLE_VERSIONS,bibleName,bibleVersion,setBible
@@ -36,7 +36,7 @@ const CARDS=[
 export const FEST_STEPS={advent:5,christmas:4,easter:3,harvest:5,choir:5}
 const FEST_DO={advent:'Light a lantern',christmas:'Sing the next line',easter:'Roll the stone',harvest:'Set a place at the table',choir:'Invite a neighbor'}
 const STORY_HINTS={letter:'',loaf:'Meet a neighbor in the valley.',redline:'Start Caleb’s quest at the forge.',invitation:'Build the Story Hall.',paid:'Open the Story Hall.',thanks:'Finish “Paid in Full”.'}
-let voiceMark='',hymnTimers=[],hymnNow='',hymnStart=0,editor=null,storyWalkAt=0,lastStoryRun=-1,storyFrom=null,storyLetterAt=0,lastFaithPage=null
+let voiceMark='',hymnTimers=[],hymnNow='',hymnStart=0,editor=null,lastFaithPage=null
 const MAIN_PAGES=new Set(['hub','worship','prayer','needs','verses','hymns','calendar','creed','story','fruit','grownups'])
 
 function closeEditor(){if(editor){editor.remove();editor=null}}
@@ -146,7 +146,10 @@ export function faithOpen(ctx,opt={}){
  const s=ctx.state
  if(!s.faith)s.faith=freshFaith()
  setBible(s.faith.bible||'bsb')
- const u={...opt,name:'faith',opened:ctx.time,page:opt.page||lastFaithPage||'hub'}
+ // A story page is never a landing page on its own (for example the Letter
+ // closed with X). The Meeting House door always opens the hub.
+ const remembered=lastFaithPage==='story'?'hub':lastFaithPage
+ const u={...opt,name:'faith',opened:ctx.time,page:opt.page||remembered||'hub'}
  ctx.modal=u
  if(MAIN_PAGES.has(u.page))lastFaithPage=u.page
  try{ctx.tone(537,.09,'sine',.04,740)}catch{}
@@ -1009,27 +1012,6 @@ export function tickFaith(ctx){
   ctx.toast?.('The Meeting House bell rings across the valley. It is the Lord’s Day.',true)
   ctx.save?.()
  }
- const now=ctx.time||0
- if(ctx.modal||ctx.intro||ctx.stage||ctx.radioOpen||ctx.inTour){lastStoryRun=now;return}
- // After a menu, chat or stage closes (or the clock resets), wait a few
- // seconds and a short walk before a grace story opens on its own.
- if(lastStoryRun<0||now<lastStoryRun-0.001||now-lastStoryRun>0.25){
-  lastStoryRun=now
-  storyWalkAt=now+3
-  storyFrom=[s.x,s.z]
-  return
- }
- lastStoryRun=now
- const id=nextStory(s)
- // Only the first "letter" scene opens on its own. Later grace scenes wait
- // for the player at the Meeting House and show a hint on the HUD.
- if(id!=='letter'||f.story.letter)return
- if(now<storyWalkAt)return
- if(storyFrom&&Math.hypot(s.x-storyFrom[0],s.z-storyFrom[1])<.6)return
- // Let the player walk a little before the first story opens on its own.
- if(!s.flags.moved)return
- if(!storyLetterAt)storyLetterAt=now+4
- if(now<storyLetterAt)return
- storyWalkAt=0;storyFrom=null;storyLetterAt=0
- faithOpen(ctx,{page:'story',scene:id,sp:0,auto:true})
+ // No grace scene opens on its own, including the first "letter". The HUD
+ // shows a small hint card and the player opens it at the Meeting House.
 }

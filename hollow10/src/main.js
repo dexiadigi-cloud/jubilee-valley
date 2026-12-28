@@ -407,6 +407,7 @@ function choose(){
   if(i===5){open('wardrobe');return}
   if(i===6){open('profiles');return}
   if(i===7){newGame();return}
+  if(i===8){open('todo');return}
   return
  }
  if(u.name==='settings'){
@@ -436,6 +437,7 @@ function start(){
    {title:'Go to the Story Hall',text:'Press M for the map. Press C outdoors for a story. Or pick The Story Hall on the map, then press E at its doors.'},
    {title:'More to do',text:'Press H for all controls. Press I, then Things to do, to see every game and place. Try Valley Tour too: 12 short games.'}
   ]
+  flash=null
   chat(pages[0].title,pages[0].text,null,{pages})
  }
 }
@@ -690,7 +692,7 @@ function worldKeys(){
   u.tab=hit.has('KeyD')?Math.min(3,tab+1):Math.max(0,tab-1);u.night=u.tab===1;ctx.tone(482,.06);return
  }
  if((u.name==='journal'||u.name==='settings'||u.name==='profiles')&&(hit.has('KeyW')||hit.has('KeyS'))){
-  const n=u.name==='journal'?8:u.name==='settings'?SETTING_ROWS:slotCount
+  const n=u.name==='journal'?9:u.name==='settings'?SETTING_ROWS:slotCount
   u.i=((u.i??0)+(hit.has('KeyS')?1:n-1))%n;ctx.tone(378,.051,'triangle',.056,450);return
  }
  if(u.name==='settings'&&(hit.has('KeyA')||hit.has('KeyD'))){
@@ -847,6 +849,7 @@ function step(dt,render=true){
  transition=Math.max(0,transition-dt)
  ctx.coop?.tick(dt)
  if(render){
+  document.body.classList.toggle('jv-title',!!ctx.intro)
   const titleNow=documentTitle()
   if(document.title!==titleNow)document.title=titleNow
   const view=stage||world

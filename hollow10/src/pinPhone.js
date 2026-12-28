@@ -22,10 +22,10 @@ function marquee(c,y,scale,t){
  }
  c.transform(1,0,-.118,1,0,0)
  glow(c,'#ff494b91',17)
- txt(c,'LANTERN',0,8,76,'#eb4264','center','Title',9,'#a32c60')
+ txt(c,'LANTERN BALL',0,8,56,'#eb4264','center','Title',9,'#a32c60')
  glow(c,'transparent',0)
- txt(c,'LANTERN',0,6,76,'#fb4265','center','Title',4,'#f53d63')
- txt(c,'LANTERN',0,0,76,fill,'center','Title',3,ivory)
+ txt(c,'LANTERN BALL',0,6,56,'#fb4265','center','Title',4,'#f53d63')
+ txt(c,'LANTERN BALL',0,0,56,fill,'center','Title',3,ivory)
  c.restore()
 }
 function ballLight(c,x,y,r,lit){
@@ -194,8 +194,9 @@ export function pinPhone(ctx,camera,setMarquee,pads,bumpers,stats,effects,state)
    rect(c,65,y0,590,panelH,'#211c36f7',52)
    drawWord(g.score>=20000?'Grand lamp!':'Game over',360,y0+panelH*.179,61,ivory,'Title')
    drawWord(g.score.toLocaleString('en-US'),360,y0+panelH*.409,92,amber)
-   drawWord('+'+stats.lastPrize+' talents',360,y0+panelH*.578,37,mint)
-   special(c,y0+panelH*.803,'Play again')
+   drawWord('+'+stats.lastPrize+' talents',360,y0+panelH*.574,37,mint)
+   drawWord('Score ÷ 260, at least 5 talents',360,y0+panelH*.675,20,ivory,'Body')
+   special(c,y0+panelH*.833,'Play again')
   }
   c.restore()
  }

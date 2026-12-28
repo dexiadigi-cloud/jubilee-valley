@@ -1035,3 +1035,39 @@ recommended fixes. The first day now gives one call at a time.
   Meeting House, and pick Prayer.” (Spanish in `es.json`).
 - **Spanish.** All 36 new or changed strings are in `es.json` (welcome cards,
   tour offer, rail-map directions, prayer step).
+## 28. Playtest fixes: lobby, journal, phone title, map, train and grace door (27 December 2026)
+
+Owner asked for the fixes from the new-player playtest (section “Full
+playtest: one new girl player” in `PLAYTEST.md`).
+
+- **Story Hall lobby reads the story it points to.** `lobby()` in `cinema.js`
+  now selects `nextUnseen()` (also on first open), so the highlight, the
+  “Try this one next” hint and the “Space Read story” button always match.
+  After the last story it keeps the last choice.
+- **Things to do in the journal.** The journal focus ring now has a ninth
+  spot for “Things to do” (`W` wraps from Up next to it; `Space` opens it).
+  “Meeting House / Valley Tour / Things to do” sit inside the left panel:
+  rows at y 540 and 582, no more over the panel border.
+- **Journal Today cards.** Cards are a little shorter (panel 314 px high,
+  gap 8) so the third card and its shadow stay clear of Save file / Load file.
+- **Phone Today words.** `todayList(s, goal, touch)` and `goalHelp(id, touch)`
+  give touch directions on the phone: “Tap the map button at the top. Pick
+  …, then tap Travel here. Tap A …”, “Tap the pocket button, open Meeting
+  House, and pick Prayer.”, “Walk to the Story Hall and tap A at its doors.”
+  New Spanish pattern in `i18n.js` and 6 new `es.json` entries.
+- **Phone title.** The “?” / Español / Restore helper row now sits above the
+  Share row, not on the Move in button. On a narrow screen the Co-op Valley
+  pill hides on the title (`body.jv-title`) and appears in the valley.
+- **Maps.** The Market Square work-order card shows only after Caleb gives
+  the order (`show.started`) and is docked in the bottom water strip, clear
+  of the Story Hall label. On the wide map “Travel here” is y 512 (h 52) and
+  “Valley Tour” y 574 (h 34) inside the right card; the Shadow Vale pill at
+  y 626 no longer touches it.
+- **Train at the start.** The Jubilee Express waits off screen until the
+  child first walks (`flags.moved`), then rolls on. The first view of the
+  valley is clear.
+- **Meeting House door.** A story page is never a landing page: opening the
+  Meeting House after closing the Letter with X shows the hub, not the Grace
+  story page.
+- **No toast over the welcome.** Starting the game clears a title toast
+  (“Now playing as a girl.”).

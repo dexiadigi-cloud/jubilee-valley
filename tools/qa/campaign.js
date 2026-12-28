@@ -51,9 +51,17 @@
       need(game.stage.mode==='lobby','M did not return to the lobby')
       fire('Escape');wait(()=>!game.stage);step(6)
       need(!game.stage,'Story Hall did not close')
+      // After the first story a one-time Valley Tour card opens. Pick Not now.
+      step(4)
+      let offer=null
+      if(game.ctx.modal?.name==='chat'){
+        offer={title:game.ctx.modal.title,text:game.ctx.modal.text,actions:(game.ctx.modal.actions||[]).map(a=>a.label)}
+        fire('Escape');step(3)
+      }
+      need(!game.ctx.modal,'Valley Tour card did not close')
       const g=goal();out.goals.push(g)
       need(g[0]==='Meet Caleb the blacksmith','goal after story should be Caleb: '+g[0])
-      return {story:deck.title,seen:Object.keys(s.show.seen).length,goal:g}
+      return {story:deck.title,seen:Object.keys(s.show.seen).length,goal:g,offer}
     })
 
     await press('calebWorkOrder',async()=>{

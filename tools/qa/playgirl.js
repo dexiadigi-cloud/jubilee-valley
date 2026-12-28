@@ -166,6 +166,8 @@
     }
     for(let i=0;i<180&&!game.ctx.modal;i++)step(1)
     r.graceAuto={modal:game.ctx.modal?.name||null,page:game.ctx.modal?.page||null,scene:game.ctx.modal?.scene||null,walked:+walked.toFixed(1)}
+    r.letterHint=game.storyHint?game.storyHint():null
+    if(r.letterHint){game.ctx.open('faith',{page:'story',scene:r.letterHint});step(5)}
     let sp=0
     while(game.ctx.modal&&sp<16){fire('Space');step(2);sp++}
     r.outsidePresses=sp
