@@ -386,6 +386,8 @@ game never shows and the rules for a new mechanic.
 * `tools/qa/README.md` — every QA script and how to run it.
 * `cloudflare/README.md` — how to deploy the landing page and game (Pages)
   and the room server (Workers + Durable Objects).
+* `itch/README.md` — the itch.io page kit: upload zip, cover, screenshots and
+  ready-to-paste page copy (`itch/PAGE.md`).
 * `outreach/PARENT-LETTER.md` — a one-page parent letter draft and a short
   message version.
 * `outreach/FEEDBACK-FORM.md` — the five-question parent feedback form draft
