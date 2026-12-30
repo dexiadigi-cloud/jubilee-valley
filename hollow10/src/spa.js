@@ -304,7 +304,7 @@ export function create(ctx){
    action=0
    if(!active()){
     s.bathDay=s.day
-    ctx.save()
+    ctx.callHook?.('soak',1);ctx.save()
     splashAt(hero,3)
     for(let i=0;i<4;i++)ctx.tone([392,494,587,784][i],.46,'sine',.081,undefined,.146*i)
     for(const q of toys)q.start=tick+.169*(q.i+1)

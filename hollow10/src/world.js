@@ -18,6 +18,7 @@ import {makeLower} from './lower.js'
 import {petModel} from './rescue.js'
 import {actor} from './actors.js'
 import {reduceMotion} from './access.js'
+import {LAMP_MAX} from './calls.mjs'
 const {PI,abs,min,max,hypot,sin,cos,atan2}=Math
 const approach=(a,b,k)=>a+(b-a)*k
 function crop(parent,x,z){
@@ -116,6 +117,24 @@ export function outside(ctx){
  ball(table,0,.76,0,.27,.13,.27,'#f0c37c',12);ball(table,-.4,.71,.1,.11,.11,.11,'#d94a3d',10);ball(table,.42,.72,-.08,.1,.1,.1,'#e7624b',10)
  const platform=group(scene,DEPOT[0],0,DEPOT[1])
  box(platform,0,.07,0,2.6,.14,1.1,'#d9c39a',.05);box(platform,0,.5,.42,.12,.86,.12,'#7a5a4a',.04);ball(platform,0,.98,.42,.15,.15,.15,'#ffe27a',12)
+ // The valley lamps: twelve posts along the east road. Each one lights up
+ // when the player lights it at the Meeting House or the lamps page.
+ const lampPosts=Array.from({length:LAMP_MAX},(_,i)=>{
+  const lx=60+i*4,lz=-4.2,g=group(scene,lx,height(lx,lz),lz)
+  cyl(g,0,.86,0,.045,.07,1.72,'#3f3b47',8)
+  box(g,0,1.74,0,.3,.06,.3,'#2f2b36',.02)
+  ball(g,0,1.62,0,.105,.125,.105,'#7d7986',10)
+  const flame=ball(g,0,1.62,0,.13,.155,.13,'#ffe27a',10)
+  flame.visible=false
+  return {g,flame}
+ })
+ // Warm light from the lamps on the east road. It shows at dusk and early
+ // morning only, and grows as more lamps are lit. Four lights cover the row.
+ const lampLights=[[60,0],[76,3],[92,6],[104,9]].map(([lx,from])=>{
+  const l=new T.PointLight(0xffbe63,0,13,1.55)
+  l.position.set(lx,height(lx,-4.2)+2,-4.2);l.visible=false;scene.add(l)
+  return {l,from}
+ })
  function placeProps(){
   giftBox.position.y=height(GIFT[0],GIFT[1]);table.position.y=height(KITCHEN[0],KITCHEN[1]);platform.position.y=height(DEPOT[0],DEPOT[1])
  }
@@ -247,6 +266,13 @@ export function outside(ctx){
   const trainT=trainStart===null?0:t-trainStart
   map.train.position.x=-70+(trainT*6.61+44)%210
   map.train.visible=(!ctx.portrait||z>3.6||z<-9)&&(abs(z-10.35)>1.45||abs(map.train.position.x-4-x)>6.7)
+  const litLamps=Math.min(LAMP_MAX,s.lamps||0)
+  lampPosts.forEach((l,i)=>{l.flame.visible=i<litLamps})
+  const glow=dim>0?Math.min(1,dim*1.25):0
+  lampLights.forEach(o=>{
+   o.l.intensity=glow*Math.max(0,Math.min(1,(litLamps-o.from)/3))*26
+   o.l.visible=o.l.intensity>0.05
+  })
   beacon.visible=!!s.flags.light;beacon.rotation.y=t*1.47;map.water.position.x=.32*sin(t*.9);map.ducks.position.x=-41+3*sin(t*.36);map.ducks.rotation.y=1.5*cos(t*.36)
   for(let [m,a,b,j] of map.smoke){
    let f=(t*.33+j/4)%1;m.position.set(a-1.83+f*f*.9,4.99+f*2.06,b-.33+f*.23);m.scale.setScalar(.25*sin(PI*f))
@@ -313,7 +339,7 @@ export function outside(ctx){
   candidate(KITCHEN[0],KITCHEN[1],2.6,'Bake a pie or have tea','kitchen',0,'kitchen')
   candidate(DEPOT[0],DEPOT[1],2.8,'Ride the Jubilee Express','train',0,'train')
   placeProps()
-  const goalNow=ctx.goal?.()
+  const goalNow=ctx.goalView?.()||ctx.goal?.()
   const goalSite=goalNow&&site(goalNow[1])
   if(goalSite&&!photo&&!intro){
    const gy=height(goalSite.x,goalSite.y)

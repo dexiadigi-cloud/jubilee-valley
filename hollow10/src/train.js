@@ -43,6 +43,7 @@ export function create(ctx){
     const first=!s.flags.express
     s.flags.express=true
     s.flags.expressRides=(s.flags.expressRides||0)+1
+    ctx.callHook?.('train',1,{creek:route==='creek'})
     const f=s.faith
     if(first&&f){
       f.postcards=f.postcards||[]

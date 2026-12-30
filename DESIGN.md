@@ -1071,3 +1071,117 @@ playtest: one new girl player” in `PLAYTEST.md`).
   story page.
 - **No toast over the welcome.** Starting the game clears a title toast
   (“Now playing as a girl.”).
+
+## 29. Valley Lamps loop: today's call, valley lamps and repeat kindness (30 December 2026)
+
+Owner asked to implement the loop plan in `LOOPS.md` (30 December 2026):
+help a neighbour, earn talents and thanks, give and light a valley lamp,
+and new call tiers arrive as the lamps go up. Built in plain kid English
+with Spanish for every new string.
+
+- **New pure module `src/calls.mjs`.** Rules and data with no drawing code,
+  testable in Node. `LAMP_COST=30`, `LAMP_COAL=2`, `LAMP_MAX=12`, tiers at
+  3/6/9 lamps, verse Matthew 5:15. Ten neighbours (`CALLERS`) with four
+  rungs each (`ladder`): Martha/serve suppers, Mr. Hale/bank pieces,
+  Boaz/fish, Toby/train, Amos/mower race, Hannah/soak, Jasper/Rail Run,
+  Ruth/keepsake, Bram/sell haul, Silas/bowling. Tier 1 is one job; tier 2
+  adds a twist (`leg.test(detail)`, e.g. cave fish, top two, win, a haul of
+  40, a new keepsake; Ruth's tier 2 costs 1 gem); tier 3 joins two jobs;
+  tier 4 joins two jobs and pays part of the reward as a postcard or coal.
+  `offerCalls(s)` offers two callers a day in a fixed rotation (same two
+  after a reload); `tierFor(s,kind)` needs the neighbour's last rung done
+  and the lamp milestone. Morning card, Lord's Day rest, first day rule
+  (`day<2` with no calls done refuses with `reason:'first'`).
+- **Save (version 5, no bump).** `additions()` adds `calls:freshCalls()`,
+  `lamps:0`, `lampsDay:0`, `kindness:{}`. `checked()` fills defaults with
+  the existing `if(n.x===undefined)` pattern; an old save loads cleanly.
+  Repeat kindness lives in top-level `s.kindness` (`{id:{n,day}}`), never
+  in `faith`. `validFaith` is untouched.
+- **Hooks.** `ctx.callHook?.(hook,n,detail)` in `main.js` runs
+  `callMade(s,hook,n,detail)` and shows a progress/done toast. Called
+  where the reward already lands: diner serve (`dine`), miner carry
+  (`mine`, with lift), fishing catch (`fish`, spot lake/coast/deep), train
+  ride (`train`, creek line), mower race finish (`race`, place), cart
+  finish (`cart`, won), bowling game (`bowl`, won), spa soak (`soak`),
+  keepsake find (`keepsake`, first), Mercantile sell (`sell`, value).
+  Hooks only count while a call is open for today; they never change pay.
+- **`src/lamps.js` (wide `callsPanel`/`lampsPanel`, phone `callsPhone`/
+  `lampsPhone`).** The `calls` card offers two calls (First call / Call
+  N, cost line if a gem is needed, pay line), a done state, the Lord's Day
+  rest note and the first-day note. The `lamps` page shows `Lamps lit: N of
+  12`, the next lamp note, the pay line, the pay-or-blocked button (cost,
+  need N more talents/coal, finish the call first, already lit today, the
+  valley is lit), the 12 lamp row, and the verse. Both open from the
+  Meeting House hub (`Valley lamps`) and the journal/day buttons.
+- **Day beats.** Sleep in the cabin calls `ctx.woke()`, which takes a
+  `nightSummary(s)` snapshot (day that ended, call done 0/1, lamp lit 0/1,
+  gifts shared that day, the next day's two callers, Lord's Day flag).
+  `step()` opens the `night` card the next morning if the player is
+  welcomed and not in the intro, Valley Tour, a stage or a modal. Space
+  (or Esc, or its button) opens the `calls` morning card; the night
+  teaser and the morning offers show the same two callers. One lamp per
+  day: needs today's call done, 30 talents and 2 coal; a full 12 shows the
+  thank-you toast. Lamps do not open on the Lord's Day or before day 2.
+- **Today, HUD, world.** `today.js` card 1 shows today's call (offer,
+  active, done) instead of the campaign goal when there is one; a new
+  `Today's call` button sits beside Back and Things to do (phone too).
+  `hud.js`, journal Up next and the gold ring use `ctx.goalView()` (the
+  open call first, else the campaign `goal()`), so the campaign QA path is
+  unchanged. `world.js` adds 12 lamp posts along the road; a post's flame
+  is lit when `s.lamps > i`.
+- **HUD call progress count.** `callPill(s)` returns
+  `Call: <short> · <done> of <total>` (for example
+  `Call: Bank 3 pieces from the mine · 1 of 3`), where done/total sum
+  every leg of the call. It hides when the call is done. The same line is
+  the journal Up next line and the gold ring target.
+- **Night card (`night` modal, wide `nightPanel` + phone `nightPhone`).**
+  Heading `Day N in your valley`, the three number tiles (calls done,
+  lamps lit, gifts shared with singular/plural captions), the teaser
+  (`Tomorrow’s callers: Martha and Mr. Hale.` or the Lord's Day rest
+  sentence) and `See today’s call`. On the phone it is a full phone
+  screen (`night` is in `fullMenu`, with its own dynamic heading).
+- **Road light warms at dusk.** Four warm `PointLight`s sit at 2 m over
+  lamp posts 1, 4, 7 and 12 on the east road (x 60, 76, 92, 104). At
+  dusk and early morning (`dim > 0`) each light grows with the lamps in
+  its part of the row up to intensity 26 at full, so 6 lamps light the
+  first two and 12 light all four. In daylight the lights are off while
+  the flames stay on. Nothing is added to the road mesh itself.
+- **Repeat kindness.** `canGiveAgain` / `giveNeedAgain` in `calls.mjs`
+  after `KINDNESS_GAP=3` days, same cost, never pays cash, adds to
+  `faith.giving`, lights today's lamp if it is not lit (`giftLights`), and
+  counts in `s.kindness[id].n`. The give page (wide + phone) shows
+  `Give again: N talents` or the wait note.
+- **Spanish.** 126 new `es.json` entries (UI, every ladder short/text/leg,
+  toast lines) and 21 new patterns in `i18n.js` (pill, day-card prefixes,
+  done toast, pay lines, lamp lines, `Give again`, `Need N more
+  talents/coal`, `You need N more talents/coal.`, `Needs N gem(s)`,
+  `Call N`, `Lamp N of 12 is lit.`, `Lamps lit: N of 12`).
+- **QA.** New `tools/qa/loopsqa.js` eval (start, day 1 no call, day 2 pick,
+  do call + pay + stamp, light lamp + one per day, tiers 1–4, Lord's Day,
+  morning card after real cabin sleep, repeat kindness, old save defaults).
+  `esqa.js` extended: calls offer/active/first/Lord's Day, lamps 0–12 and
+  ready, Today call, needs give-again and wait, all 40 rungs and composed
+  loop lines through `tr()`. Result: `loopsqa.js` all checks pass (including
+  the Spanish check: 158 of 158 loop strings translated, none missing);
+  The night card, HUD count and dusk road lights were added the same day:
+  `loopsqa.js` now checks the night snapshot (day 3: call 1, lamp 1, gifts
+  2), that the night teaser matches the morning offers, the Lord's Day
+  teaser, and the HUD count (`0 of 1` then `1 of 3` on a part-done call).
+  `esqa.js` covers the night card, its captions and the new lines; its 6
+  remaining gaps are older (e.g. the Hot Springs map hint). `campaign.js`
+  passes with no errors and the same campaign goals (day 1 has no call
+  yet). Road lights were checked in-page: 4 lights, off at 0 lamps and in
+  daylight, 26 at 12 lamps at dusk, first two on at 6 lamps.
+  Wide (1280×720) and phone (390×844) screenshots were taken and read:
+  calls offer, lamps page at 0 and 12 lamps, Today card, HUD pill, and the
+  phone calls, lamps and Today pages. The lamp row and the “Lamps lit”
+  line were checked at 0–12. The 12 world lamp posts exist at x 60–104 on
+  the east road and all flames show at 12 lamps; only the top edge of
+  them shows from the road at z 6, under the HUD. The night card was read
+  in wide and phone shots (normal and Lord's Day), the HUD pill in the
+  valley, and the east road at dusk was compared at 0, 6 and 12 lamps and
+  in daylight. `esqa.js` caught one missing entry for the Lord's Day
+  teaser (the rest sentence without its tail); it was added. Build:
+  `Jubilee-Valley.html` 3,002,013 bytes, cache `7d4befc2d1`.
+- **Not done from the plan:** the manual 5-minute fun test; PWA re-run
+  after this build; public repo commit and deploy (owner asks first).

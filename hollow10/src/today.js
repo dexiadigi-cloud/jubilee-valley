@@ -4,6 +4,7 @@ import {frame,surface,text,copy,action,footer,ink,stone,pine,white,mint} from '.
 import {oval,icon} from './painter.js'
 import {site,sites} from './places.js'
 import {NEEDS,isLordDay} from './faithData.mjs'
+import {todayCall} from './calls.mjs'
 
 // Plain directions from the "Up next" goal id to a place and a button.
 const HOW={
@@ -97,9 +98,13 @@ export function todayList(s,g,touch=false){
  if(pick===0)joy={text:'Take a photo for your album',sub:touch?'Tap the camera button to take a photo.':'Press P outdoors, or tap the camera button.',done:postcards.some(p=>p.day===s.day)}
  else if(pick===1)joy={text:'Hear a Bible story',sub:touch?'Walk to the Story Hall and tap A at its doors.':'Press C outdoors, or walk to the Story Hall.',done:Object.values(seen).some(d=>d===s.day)}
  else joy={text:'Have a family night',sub:touch?'Tap the pocket button, open Meeting House, and pick Family night.':'Press I, open Meeting House, and pick Family night.',done:s.flags?.familyNightDay===s.day}
- const help=goalHelp(goalNow[1],touch)
+ const call=todayCall(s)
+ const help=goalHelp(call?call.where:goalNow[1],touch)
+ const first=call
+  ?{text:(call.done?'Call done: ':'Today’s call: ')+call.text,sub:help.place+' · '+help.how,done:call.done,goal:call.where}
+  :{text:goalNow[0],sub:help.place+' · '+help.how,done:false,goal:goalNow[1]}
  return [
-  {text:goalNow[0],sub:help.place+' · '+help.how,done:false,goal:goalNow[1]},
+  first,
   faith,
   joy
  ]
@@ -135,6 +140,7 @@ export function todayDraw(ctx,c){
   copy(c,it.text,x+24,270,w-48,84,26,ink,'left')
   copy(c,it.sub,x+24,360,w-48,108,21,stone)
  })
+ action(ctx,c,240,558,210,46,'Today’s call',()=>ctx.open('calls'),'secondary',20)
  action(ctx,c,470,558,200,46,'Back',()=>ctx.close(),'secondary',20)
  action(ctx,c,690,558,300,46,'Things to do',()=>ctx.open('todo'),'secondary',20)
  footer(ctx,c,[['Esc','Close']],'Small steps grow a kind heart.')
@@ -153,5 +159,6 @@ export function todayPhone(ctx,c,H,tap){
   itemCard(c,30,y,660,ch,i,it,true)
   if(it.goal)tap(30,y,660,ch,()=>{ctx.close();ctx.open('map',Math.max(0,sites.indexOf(site(it.goal))))})
  })
+ pbtn(ctx,c,tap,42,H-200,636,78,'Today’s call',()=>ctx.open('calls'))
  pbtn(ctx,c,tap,42,H-110,636,78,'Back',()=>ctx.close())
 }

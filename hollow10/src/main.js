@@ -47,6 +47,7 @@ import {create as cinema,cards as storyCards} from './cinema.js'
 import {create as boat} from './boat.js'
 import {familyNightKey} from './familynight.js'
 import {todayList} from './today.js'
+import {offerCalls,startCall,callMade,todayCall,callPill,nightSummary,lampCan,lightLamp,payText,giveNeedAgain,canGiveAgain,tierFor,LAMP_MAX,LAMP_COST,LAMP_COAL,freshCalls,ladder,CALLERS} from './calls.mjs'
 import {keepsakeKey} from './keepsake.js'
 import {create as smith} from './smith.js'
 import {create as popcorn} from './popcorn.js'
@@ -83,7 +84,7 @@ function readJournal(k){
 function keepCurrent(){
  try{const cur=localStorage.getItem(key);if(!cur)return;checked(cur);localStorage.setItem(backupKey(slot),cur)}catch{}
 }
-const additions=()=>({version:3,moonstone:0,moonTotal:0,forge:{},pets:{},pinball:{},golf:{},freight:{}})
+const additions=()=>({version:3,moonstone:0,moonTotal:0,forge:{},pets:{},pinball:{},golf:{},freight:{},calls:freshCalls(),lamps:0,lampsDay:0,kindness:{}})
 const extras=()=>({version:2,diner:{},cart:{},relics:{},hall:{},projects:{},apples:[],buddy:'',bathDay:0,hat:0,hats:[0,8],favors:{},besties:{},giftDay:0})
 const fresh=()=>({broadcast:freshSignal(),vale:{wins:0,best:0,crown:false},faith:freshFaith(),...extras(),...additions(),version:5,show:{},fire:fireData(),...START,money:80,day:1,hour:8,muted:false,look:'boy',hair:0,outfit:0,tint:0,coal:0,gems:0,pick:0,rod:0,motor:0,fish:{},mine:{},race:{},home:{},karaoke:{},lumber:{},bowling:{},friends:{},flags:{},visits:{},cache:[],crops:[]})
 const s=fresh()
@@ -98,6 +99,20 @@ function checked(record){
  // transfer their existing saves without changing the storage slot.
  if(n.broadcast===undefined)n.broadcast=freshSignal()
  if(n.giftDay===undefined)n.giftDay=0
+ // Today's call and the valley lamps were added on 30 December 2026. Old
+ // saves start with no call yet and no lamps lit.
+ if(!n.calls||typeof n.calls!=='object'||Array.isArray(n.calls))n.calls=freshCalls()
+ const q=n.calls,dq=freshCalls()
+ for(const k of Object.keys(dq))if(typeof q[k]!==typeof dq[k]||q[k]===null||Array.isArray(q[k])!==Array.isArray(dq[k]))q[k]=dq[k]
+ if(!Number.isInteger(q.day)||q.day<0)q.day=0
+ if(!Number.isInteger(q.finished)||q.finished<0)q.finished=0
+ if(!Number.isInteger(q.offerDay)||q.offerDay<0)q.offerDay=0
+ if(!Number.isInteger(q.tier)||q.tier<1||q.tier>4)q.tier=1
+ if(!Array.isArray(q.offer))q.offer=[]
+ if(!Array.isArray(q.made))q.made=[]
+ if(!Number.isInteger(n.lamps)||n.lamps<0||n.lamps>LAMP_MAX)n.lamps=0
+ if(!n.lampsDay||!Number.isInteger(n.lampsDay)||n.lampsDay<0)n.lampsDay=0
+ if(!n.kindness||typeof n.kindness!=='object'||Array.isArray(n.kindness))n.kindness={}
  if(n.look==='m')n.look='boy';else if(n.look==='f')n.look='girl'
  if(n.look===undefined)n.look='boy'
  if(!LOOK_IDS.includes(n.look))throw Error('Invalid look')
@@ -237,10 +252,13 @@ let ctx={
  mute(){s.muted=!s.muted;music.mute(s.muted);save()},
  jingle(){[523,659,784,1046].forEach((a,i)=>music.tone(a,.18,'sine',.06,a,i*.077))},
  elapse(t){s.hour+=t;if(s.hour>=24){s.hour-=24;s.day++}},
- goal:()=>radio.task()||goal(s),open,close,choose,act,start,download,upload:()=>by('import').click(),flipLook,cycleLook,cycleHair,cycleOutfit,cycleTint,cycleHat,swapSlot,newGame,preview:previewLook,slot:()=>slot,slotLetter:()=>slotLetters[slot-1],profileInfo,profile:switchProfile,openCharName:()=>openCharName(ctx),profiles:()=>open('profiles'),settings:()=>open('settings'),loadCode,openSaveCode:mode=>openSaveCode(ctx,mode),closeSaveCode,
+ goal:()=>radio.task()||goal(s),open,close,choose,act,start,download,upload:()=>by('import').click(),
+ goalView(){const c=callPill(s);return c?[c.text,c.where]:goal(s)},
+ callHook:(id,n=1,detail={})=>callHook(id,n,detail),
+ woke(){pendingNight=nightSummary(s);pendingMorning=true},flipLook,cycleLook,cycleHair,cycleOutfit,cycleTint,cycleHat,swapSlot,newGame,preview:previewLook,slot:()=>slot,slotLetter:()=>slotLetters[slot-1],profileInfo,profile:switchProfile,openCharName:()=>openCharName(ctx),profiles:()=>open('profiles'),settings:()=>open('settings'),loadCode,openSaveCode:mode=>openSaveCode(ctx,mode),closeSaveCode,
  button(x,y,w,h,on){buttons.push({x,y,w,h,on});return !ctx.touch&&ptr.x>=x&&ptr.x<=x+w&&ptr.y>=y&&ptr.y<=y+h}
 }
-let saved=null,inWorldTour=false
+let saved=null,inWorldTour=false,pendingMorning=false,pendingNight=null
 const controller=gamepads(ctx),radio=station(ctx)
 const tour=grandTour(ctx,visit,()=>{inWorldTour=false;reset();transition=.14;ctx.tone(397)})
 function visit(id){
@@ -355,6 +373,37 @@ function newGame(){if(!confirm('Start a new game? This clears your saved game in
 function sound(name){
  ctx.program(radio.resolve(name))
 }
+// One hook at every reward point: today's call counts it and pays when done.
+function callHook(id,n=1,detail={}){
+ if(saved||ctx.intro||!s.calls)return null
+ const r=callMade(s,id,n,detail)
+ if(!r)return null
+ if(r.done){save();ctx.jingle();ctx.toast('Call done for '+r.call.name+'!   '+payText(r.pay))}
+ return r
+}
+function takeCall(i){
+ const offers=offerCalls(s),o=offers[Math.max(0,Math.min(1,i|0))]
+ if(!o){close();return}
+ const r=startCall(s,o.kind)
+ if(!r.ok){
+  if(r.reason==='gems')ctx.toast(o.name+' needs '+r.need+' gem for this call.')
+  else if(r.reason==='lord')ctx.toast('The Lord’s Day is a rest day. Calls come again tomorrow.')
+  else if(r.reason==='first')ctx.toast('Today is your first day. The first call comes tomorrow morning.')
+  return
+ }
+ save();ctx.jingle();ctx.toast('Today’s call: '+r.call.text);close()
+}
+function lightNow(){
+ const r=lightLamp(s)
+ if(r.ok){
+  save()
+  if(r.full)ctx.celebrate('The valley is lit! Thank you for every lamp.')
+  else{ctx.jingle();ctx.toast('Lamp '+r.lamps+' of '+LAMP_MAX+' is lit.')}
+ }else{
+  const why={full:'The valley is lit. Every lamp is shining.',today:'The lamp is already lit today.',call:'Finish today’s call first.',talents:'You need '+r.short+' more talents.',coal:'You need '+r.short+' more coal.'}[r.reason]||'Not now.'
+  ctx.toast(why)
+ }
+}
 function open(name,i=0){
  if(name==='faith'){faithOpen(ctx,typeof i==='object'&&i?i:{});return}
  if(name==='neighbors')i=Math.min(9,i)
@@ -387,6 +436,9 @@ function choose(){
    if(u.name==='map'){
   let a=sites[u.i];close();world.warp(a.id);ctx.elapse(.18);transition=.255;ctx.jingle();s.visits[a.id]=true;save();ctx.coop?.travel?.(a.id);return
  }
+ if(u.name==='calls'){takeCall(u.i??0);return}
+ if(u.name==='lamps'){if((u.i??0)===0)lightNow();return}
+ if(u.name==='night'){open('calls');return}
  if(u.name==='projects'){fund(ctx,u.i,chat);return}
  if(u.name==='neighbors'){
   let a=villagers[u.i]
@@ -399,7 +451,7 @@ function choose(){
  if(u.name==='shop'){shopSelect(ctx,u.i);return}
  if(u.name==='journal'){
   const i=u.i??0
-  if(i===0){const [,id]=ctx.goal();open('map',sites.indexOf(site(id)));return}
+  if(i===0){const [,id]=ctx.goalView();open('map',sites.indexOf(site(id)));return}
   if(i===1){open('faith');return}
   if(i===2){ctx.tour();return}
   if(i===3){download();return}
@@ -678,6 +730,7 @@ function worldKeys(){
  if((!ctx.touch||ctx.padActive&&!ctx.portrait)&&hit.has('KeyH')){u?.name==='controls'?close():open('controls');return}
  if(!u&&hit.has('KeyP')){ctx.photo();return}
  if(hit.has('Escape')){
+  if(u?.name==='night'){open('calls');ctx.tone(430,.06,'sine',.04,610);return}
   if(u?.name==='projects'){ctx.open('faith',{page:'hub'});ctx.tone(430,.06,'sine',.04,610);return}
   u?close():open('journal');return
  }
@@ -704,7 +757,7 @@ function worldKeys(){
  if(hit.has('Space'))choose()
 }
 let spokenKey='',promptKey=''
-const pageNames={journal:'Miner’s journal',map:'County rail',neighbors:'Neighbors',shop:'The Mercantile',projects:'Town projects',controls:'Controls',parents:'For parents',credits:'Credits',install:'Add to Home Screen',keepsakes:'Keepsakes',album:'Family album',familynight:'Family night',today:'Today in your valley',todo:'Things to do',feedback:'Send feedback',photo:'Postcard studio',pocket:'My pocket',chat:'Around town',wardrobe:'Wardrobe',settings:'Settings',profiles:'Family profiles'}
+const pageNames={calls:'Today’s call',lamps:'Valley lamps',night:'Evening in the valley',journal:'Miner’s journal',map:'County rail',neighbors:'Neighbors',shop:'The Mercantile',projects:'Town projects',controls:'Controls',parents:'For parents',credits:'Credits',install:'Add to Home Screen',keepsakes:'Keepsakes',album:'Family album',familynight:'Family night',today:'Today in your valley',todo:'Things to do',feedback:'Send feedback',photo:'Postcard studio',pocket:'My pocket',chat:'Around town',wardrobe:'Wardrobe',settings:'Settings',profiles:'Family profiles'}
 const activityNames={train:'Jubilee Express',kitchen:'Valley Kitchen',boat:'Stillwater boat',mine:'Salt Mine',fish:'Stillwater Lake',coast:'Gullwing Pier',deep:'Stillwater Cave',race:'Harvest Hill',bowl:'Lamplight Lanes',grove:'Chop or Stop',fair:'Valley Radio',museum:'Aquarium',home:'Home sweet home',cart:'Rail Run',diner:'The Welcome Table',spa:'Hot Springs',leisure:'Jubilee Pier',golf:'Glow Putt',freight:'Valley Freight',pinball:'Lantern Ball',rescue:'Lantern Rescue',stage:'Lamplight Hall',foundry:'Moonstone Forge',clock:'Last Punch Clock',smith:'Caleb’s Forge',popcorn:'Popcorn Cart',cinema:'The Story Hall',flight:'Lantern Flight',guide:'Field guide',glide:'Cloudline',stars:'Stargazer Ridge',vinyl:'Hymn Drop',onAir:'Beacon Tower',porch:'Porch Sing',vale:'Shadow Vale'}
 function documentTitle(){
  if(tour.open)return 'Jubilee Valley • Valley Tour'
@@ -728,7 +781,7 @@ function modalSpeech(){
  if(u.name==='journal'){
   const tab=u.tab??(u.night?1:0)
   const rows=tab===2?keepsakeRows(s):tab===3?todayRows(s,ctx.goal()):journalRows(s,tab===1)
-  return {key:'journal|'+tab,text:'Miner’s journal. Day '+s.day+'. Up next: '+ctx.goal()[0]+'. '+rows.map(r=>r[0]+' '+(tab>=2&&r[1]?r[1]:'')).join('. ')}
+  return {key:'journal|'+tab,text:'Miner’s journal. Day '+s.day+'. Up next: '+ctx.goalView()[0]+'. '+rows.map(r=>r[0]+' '+(tab>=2&&r[1]?r[1]:'')).join('. ')}
  }
  if(u.name==='neighbors'){
   const v=villagers[i];if(!v)return null
@@ -763,6 +816,15 @@ function modalSpeech(){
  if(u.name==='album'){
   const n=(s.faith?.postcards||[]).length
   return {key:'album',text:'Family album. '+n+(n===1?' postcard. ':' postcards. ')+'Print the album, print coloring pages, or print a week sheet.'}
+ }
+ if(u.name==='calls'){
+  const c=todayCall(s)
+  return {key:'calls|'+(c?c.kind+c.count:'x'),text:'Today’s call. '+(c?c.name+'. '+c.text+'. '+c.count+' of '+c.total+' done.':'Pick one call for today.')}
+ }
+ if(u.name==='lamps')return {key:'lamps|'+(s.lamps||0)+'|'+s.lampsDay,text:'Valley lamps. '+(s.lamps||0)+' of '+LAMP_MAX+' lamps lit. One lamp each day: '+LAMP_COST+' talents, '+LAMP_COAL+' coal, and today’s call done.'}
+ if(u.name==='night'){
+  const n=u.snap||{day:1,call:0,lamp:0,gifts:0,callers:[],lord:false}
+  return {key:'night|'+n.day+'|'+n.call+n.lamp+n.gifts,text:'Day '+n.day+' in your valley. Here is how your day went. Calls done: '+n.call+'. Lamps lit: '+n.lamp+'. Gifts shared: '+n.gifts+'. '+(n.lord?'Tomorrow is the Lord’s Day.':'Tomorrow’s callers: '+n.callers.join(' and ')+'.')}
  }
  return null
 }
@@ -831,6 +893,11 @@ function step(dt,render=true){
  // while it shows, hold it and show it again after the player comes back.
  if(flash?.today&&(ctx.modal||stage||ctx.radioOpen||tour.open||ctx.intro||saved)){todayToast=flash.text;flash=null}
  if(todayToast&&!ctx.stage&&!ctx.modal&&!ctx.radioOpen&&!tour.open&&!ctx.intro&&!saved){todayFlash(todayToast);todayToast=''}
+ // Waking up at the cabin opens the night card, then the morning calls card.
+ if(!ctx.intro&&!saved&&!stage&&!activity&&!ctx.modal&&!ctx.radioOpen&&pendingMorning){
+  pendingMorning=false
+  if(s.flags.welcomed){open('night');ctx.modal.snap=pendingNight;pendingNight=null}
+ }
  // After the first story, offer Valley Tour once. The save is not changed.
  if(!ctx.intro&&!saved&&!stage&&!activity&&!ctx.modal&&!ctx.radioOpen&&!s.flags.tourOffer&&Object.keys(s.show?.seen||{}).length){
   s.flags.tourOffer=true;save()
@@ -906,7 +973,7 @@ async function main(){
  phone.measure()
  newLook(s.hat);styleNow();world=ctx.world=outside(ctx)
  ctx.coop=createCoop(ctx)
- if(qa)window.game={s,world,ctx,step,renderer,sites,act,save,profileInfo,i18n:{tr,missing:missingTexts,resetMissing},get stage(){return stage},get mode(){return activity},get frame(){return frameId},get coop(){return ctx.coop},get todaySparkle(){return todaySpark>0},storyHint:()=>readyStory(s),get couch(){return ctx.couch},startCouch:g=>ctx.startCouch(g),hit:k=>hit.add(k),hold:k=>down.add(k),up:k=>down.delete(k),reset}
+ if(qa)window.game={s,world,ctx,step,renderer,sites,act,save,profileInfo,i18n:{tr,missing:missingTexts,resetMissing},loops:{offer:()=>offerCalls(s),call:()=>todayCall(s),pill:()=>callPill(s),lamp:()=>lampCan(s),tier:k=>tierFor(s,k),canAgain:id=>canGiveAgain(s,id),giveAgain:id=>giveNeedAgain(s,id),checked:r=>checked(r),ladder,names:Object.values(CALLERS).map(c=>c.name)},get stage(){return stage},get mode(){return activity},get frame(){return frameId},get coop(){return ctx.coop},get todaySparkle(){return todaySpark>0},storyHint:()=>readyStory(s),get couch(){return ctx.couch},startCouch:g=>ctx.startCouch(g),hit:k=>hit.add(k),hold:k=>down.add(k),up:k=>down.delete(k),reset}
  by('loading').style.display='none'
  prev=performance.now()
  if(qa)step(.016);else requestAnimationFrame(loop)

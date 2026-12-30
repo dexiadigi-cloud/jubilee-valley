@@ -238,7 +238,7 @@ export function create(ctx) {
   const won=total[0]>total[1],tied=total[0]===total[1]
   prize=(won?75+(stats.wins?0:45):tied?35:15)+strikes*5
   stats.plays++;stats.strikes+=strikes;if(won)stats.wins++
-  stats.lastPrize=prize;stats.best=max(stats.best,total[0]);C.money+=prize;ctx.save()
+  stats.lastPrize=prize;stats.best=max(stats.best,total[0]);C.money+=prize;ctx.callHook?.('bowl',1,{won});ctx.save()
   for(let j=0;j<5;j++)chime((won?[330,392,494,587,784]:[392,370,330,294,262])[j],.164,.073,1,j*.121)
  }
  function next(){

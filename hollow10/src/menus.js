@@ -7,6 +7,7 @@ import {faithDraw} from './faithUI.js'
 import {keepsakeDraw} from './keepsake.js'
 import {familyNightDraw} from './familynight.js'
 import {todayDraw,todayPanel,goalHelp} from './today.js'
+import {callsPanel,lampsPanel,nightPanel} from './lamps.js'
 import {isLordDay,FESTIVALS} from './faithData.mjs'
 import {festMark} from './faithArt.js'
 import {hats,LOOK_NAMES,HAIR_STYLES,TINTS,defaultHair,normLook,outfitName} from './fashion.js'
@@ -129,7 +130,7 @@ function journal(ctx,c,u){
  assets(c,s)
  action(ctx,c,397,48,178,52,'Neighbors',()=>ctx.open('neighbors'),'secondary',23)
  text(c,'Day '+s.day,703,75,22,110,stone,'right','Body')
- const [title,id]=ctx.goal(),gh=goalHelp(id)
+ const [title,id]=ctx.goalView?.()||ctx.goal(),gh=goalHelp(id)
  const hover=ctx.button(75,122,686,113,()=>ctx.open('map',sites.indexOf(site(id))))
  const fill=gradient(c,75,122,686,113,'#116957',hover&&!ctx.touch?'#299a79':'#238469')
  surface(c,75,122,686,113,26,fill)
@@ -392,7 +393,7 @@ export function shopSelect(ctx,i){
  if(i===0){
   let val=s.coal*5+s.gems*35
   if(!val)return ctx.toast('Come back with coal or gems.')
-  s.money+=val;s.coal=s.gems=0;s.flags.sold=true;ctx.toast('Sold for '+val+' talents!')
+  s.money+=val;s.coal=s.gems=0;s.flags.sold=true;ctx.toast('Sold for '+val+' talents!');ctx.callHook?.('sell',1,{value:val})
  }else{
   let [id,name]=tools[i-1],cost=xp[s[id]]
   if(!cost)return ctx.toast('Already fully upgraded.')
@@ -623,6 +624,9 @@ export function menu(ctx,c){
  if(u.name==='credits')credits(ctx,c)
  if(u.name==='feedback')feedback(ctx,c)
  if(u.name==='todo')todo(ctx,c)
+ if(u.name==='calls')callsPanel(ctx,c)
+ if(u.name==='lamps')lampsPanel(ctx,c)
+ if(u.name==='night')nightPanel(ctx,c)
  if(u.name==='keepsakes')keepsakes(ctx,c)
  if(u.name==='album')keepsakeDraw(ctx,c)
  if(u.name==='familynight')familyNightDraw(ctx,c)

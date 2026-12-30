@@ -335,7 +335,7 @@ export function create(ctx){
   if(!practice){
    newBest=score>stats.best
    stats.best=max(stats.best,score);stats.plays++;stats.served+=served;stats.lastPrize=pay
-   ctx.state.money+=pay;ctx.save()
+   ctx.state.money+=pay;ctx.callHook?.('dine',served||0);ctx.save()
   }
   chime(practice?[523,659,784]:served>=5?[523,659,784,1046]:[493,392,329])
  }

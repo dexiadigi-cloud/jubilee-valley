@@ -315,7 +315,7 @@ export function create(ctx,options={}){
   star=!old;newRecord=old&&cm>old.cm;
   data.book[f.id]={cm:Math.max(old?.cm||0,cm),count:(old?.count||0)+1};
   data.total++;data.last=f.id;data.dry=f.tier>=3?0:data.dry+1;
-  ctx.state.money+=price;ctx.coop?.teamAdd?.('fish', price);ctx.save();
+  ctx.state.money+=price;ctx.coop?.teamAdd?.('fish', price);ctx.callHook?.('fish',1,{spot:['lake','coast','deep'][site]});ctx.save();
   prize=fishModel(f.id);scene.add(prize);
   [392,493.9,587.3,783.99].forEach((f,i)=>sound(f,.245,'triangle',.118,f,.083*i))
  }

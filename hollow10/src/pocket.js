@@ -12,13 +12,14 @@ import {faithPhone} from './faithUI.js'
 import {keepsakePhone} from './keepsake.js'
 import {familyNightPhone} from './familynight.js'
 import {todayPhone} from './today.js'
+import {callsPhone,lampsPhone,nightPhone} from './lamps.js'
 import {festMark} from './faithArt.js'
 import {FESTIVALS} from './faithData.mjs'
 import {settingLabel,settingsRowHint,installState,copyText,openCharName} from './options.js'
 const {min,max,floor,sin,cos,PI,abs}=Math
 const paper='#fff6de',ink='#28213d',stone='#70615e',peach='#eb8561',honey='#ffcf64',mint='#c4ead1',moss='#116b5a',white='#fffdf1',rule='#e5d9bd'
-export const fullMenu=k=>['map','neighbors','journal','shop','projects','faith','parents','install','credits','keepsakes','album','familynight','today','todo','feedback','controls','wardrobe','settings','profiles'].includes(k)
-const heading={map:'County rail',journal:'Miner’s journal',neighbors:'Neighbors',shop:'The Mercantile',projects:'Town projects',parents:'For parents',install:'Add to Home Screen',credits:'Credits',keepsakes:'Keepsakes',album:'Family album',familynight:'Family night',today:'Today in your valley',todo:'Things to do',feedback:'Send feedback',controls:'Controls',wardrobe:'Wardrobe',settings:'Settings',profiles:'Family profiles'}
+export const fullMenu=k=>['map','neighbors','journal','shop','projects','faith','parents','install','credits','keepsakes','album','familynight','today','todo','calls','lamps','night','feedback','controls','wardrobe','settings','profiles'].includes(k)
+const heading={map:'County rail',journal:'Miner’s journal',neighbors:'Neighbors',shop:'The Mercantile',projects:'Town projects',parents:'For parents',install:'Add to Home Screen',credits:'Credits',keepsakes:'Keepsakes',album:'Family album',familynight:'Family night',today:'Today in your valley',todo:'Things to do',calls:'Today’s call',lamps:'Valley lamps',feedback:'Send feedback',controls:'Controls',wardrobe:'Wardrobe',settings:'Settings',profiles:'Family profiles'}
 function text(c,str,x,y,size,limit,col=ink,align='center',font='Fat'){
  str=tr(String(str))
  c.font=(size*textScale())+'px '+font+',sans-serif'
@@ -795,7 +796,7 @@ export function phoneMenu(ctx,c,H,pill,tap){
  rect(c,0,0,720,H,paper)
  oval(c,66,68,39,39,'#f2e6cc');arrow(c,64,68,-1,ink)
  tap(16,16,100,100,'Escape')
- text(c,heading[k],360,68,46,473)
+ text(c,heading[k]||'Day '+(ctx.modal.snap?.day||ctx.state.day)+' in your valley',360,68,46,473)
  if(k==='map')rail(ctx,c,H,tap)
  else if(k==='journal')journal(ctx,c,H,tap)
  else if(k==='neighbors')neighbors(ctx,c,H,tap)
@@ -807,6 +808,9 @@ export function phoneMenu(ctx,c,H,pill,tap){
  else if(k==='familynight')familyNightPhone(ctx,c,H,tap)
  else if(k==='today')todayPhone(ctx,c,H,tap)
  else if(k==='todo')todoPhone(ctx,c,H,tap)
+ else if(k==='calls')callsPhone(ctx,c,H,tap)
+ else if(k==='lamps')lampsPhone(ctx,c,H,tap)
+ else if(k==='night')nightPhone(ctx,c,H,tap)
  else if(k==='feedback')feedbackPhone(ctx,c,H,tap)
  else if(k==='controls')controlsPhone(ctx,c,H,tap)
  else if(k==='wardrobe')wardrobePhone(ctx,c,H,tap)
@@ -1036,7 +1040,7 @@ function profilesPhone(ctx,c,H,tap){
 function journal(ctx,c,H,tap){
  const s=ctx.state,u=ctx.modal,st=badges(s)
  const n=st.filter(a=>a[1]).length,tab=u.stamps?0:u.night?2:u.more?3:1
- const [goal,id]=ctx.goal(),tall=H>=1130,y=tall?249:166
+ const [goal,id]=ctx.goalView?.()||ctx.goal(),tall=H>=1130,y=tall?249:166
  if(tall)supplies(c,s,151)
  rect(c,30,y-44,660,88,mint,28)
  place(c,81,y,.69,()=>star(c,0,0,32))

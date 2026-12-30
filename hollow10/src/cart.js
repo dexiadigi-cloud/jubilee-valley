@@ -384,7 +384,7 @@ export function create(ctx){
   stats.plays++;if(won)stats.wins++
   stats.lastScore=p.score;stats.best=max(stats.best,p.score);stats.lastPrize=take.pay;stats.lastCoal=take.coal
   ctx.state.money+=take.pay;ctx.state.coal+=take.coal
-  ctx.save();state='results';age=0
+  ctx.callHook?.('cart',1,{won});ctx.save();state='results';age=0
   ;(won?[523,659,784,1047]:[587,493,392]).forEach((h,i)=>tone(h,.38,h,.081,'triangle',i*.103))
  }
  function update(dt){

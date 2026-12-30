@@ -609,7 +609,7 @@ export function create(ctx){
   if(sleep>0){
    sleep+=dt
    if(sleep>=1.21){
-    state.day++;state.hour=8;ctx.save();exit()
+    state.day++;state.hour=8;ctx.save();ctx.woke?.();exit()
    }
    return
   }

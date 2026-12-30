@@ -141,7 +141,7 @@ export function hud(ctx,c){
   mark(c,id,x,50,35)
   if(over)hot(x,92,label)
  }
- const [task,id]=ctx.goal(),p=site(id)
+ const [task,id]=ctx.goalView?.()||ctx.goal(),p=site(id)
  c.font=(20*textScale())+'px Body';let width=min(321,c.measureText(task).width+61)
  const focus=ctx.button(24,114,width,42,()=>ctx.open('map',sites.indexOf(p)))
  chip(c,24,114,width,42,focus?pine:glass)

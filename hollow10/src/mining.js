@@ -839,7 +839,7 @@ export function create(ctx){
  const ring=(f,d=.11,type='sine',v=.058,f2=f,delay=0)=>ctx.tone(f,d,type,v,f2,delay);
  const notes=(a)=>a.forEach((n,j)=>ring(n,.274,'triangle',.058,n*1.002,j*.073));
  const say=(txt,sec=1.92)=>{msg=txt;msgTime=sec};
- const carry=()=>{let n=load();s.coal+=m.bag.coal;s.gems+=m.bag.gems;m.bag.coal=m.bag.gems=0;return n};
+ const carry=()=>{let n=load();s.coal+=m.bag.coal;s.gems+=m.bag.gems;m.bag.coal=m.bag.gems=0;if(n)ctx.callHook?.('mine',n,{lift:m.depth||0});return n};
  function sideDrifts(){
   const layer=m.depth%4,cycle=Math.floor(m.depth/4)
   const plans=cycle?[drifts[layer],canary]:[drifts[layer]]
@@ -1021,6 +1021,7 @@ export function create(ctx){
   // source of a discovery. A repeated specimen sells itself here.
   const bonus=first?0:id>=9?35:8+id%3*4
   s.money+=bonus
+  ctx.callHook?.('keepsake',1,{first})
   discovery={entry,first,bonus,age:0}
   let part=target.view.children[0]
   part.position.set(x,1.247,z);stage.add(part)

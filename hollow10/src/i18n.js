@@ -166,6 +166,32 @@ function pattern(text){
  if((m=/^Today step done! (.+)$/.exec(text)))return '¡Paso de hoy hecho! '+tr(m[1])
  if((m=/^Bible text: (.+)$/.exec(text)))return 'Texto bíblico: '+tr(m[1])
  if((m=/^Bible: (.+)$/.exec(text)))return 'Biblia: '+m[1]
+ // Today's call and the valley lamps (30 December 2026).
+ if((m=/^Call: (.+) · (\d+) of (\d+)$/.exec(text)))return 'Llamado: '+tr(m[1])+' · '+m[2]+' de '+m[3]
+ if((m=/^Call: (.+)$/.exec(text)))return 'Llamado: '+tr(m[1])
+ if((m=/^Day (\d+) in your valley$/.exec(text)))return 'Día '+m[1]+' en tu valle'
+ if((m=/^Tomorrow’s callers: (.+) and (.+)\.$/.exec(text)))return 'Llamados de mañana: '+tr(m[1])+' y '+tr(m[2])+'.'
+ if((m=/^Today’s call: (.+)$/.exec(text)))return 'Llamado de hoy: '+tr(m[1])
+ if((m=/^Call done: (.+)$/.exec(text)))return 'Llamado hecho: '+tr(m[1])
+ if((m=/^Call done for (.+)!\s+(.+)$/.exec(text)))return '¡Llamado hecho para '+tr(m[1])+'! '+tr(m[2])
+ if((m=/^Call (\d+)$/.exec(text)))return 'Llamado '+m[1]
+ if((m=/^(.+) needs (\d+) gems? for this call\.$/.exec(text)))return tr(m[1])+' necesita '+m[2]+(m[2]==='1'?' gema':' gemas')+' para este llamado.'
+ if((m=/^Needs (\d+) gems?$/.exec(text)))return 'Necesita '+m[1]+(m[1]==='1'?' gema':' gemas')
+ if((m=/^\+(\d+) talents and \+1 postcard$/.exec(text)))return '+'+m[1]+' talentos y +1 postal'
+ if((m=/^\+(\d+) talents and \+(\d+) coal$/.exec(text)))return '+'+m[1]+' talentos y '+m[2]+' de carbón'
+ if((m=/^\+(\d+) talents and \+(\d+) gems$/.exec(text)))return '+'+m[1]+' talentos y '+m[2]+' gemas'
+ if((m=/^Given Day (\d+)$/.exec(text)))return 'Dado el Día '+m[1]
+ if((m=/^\+1 postcard$/.exec(text)))return '+1 postal'
+ if((m=/^Lamps lit: (\d+) of (\d+)$/.exec(text)))return 'Faroles encendidos: '+m[1]+' de '+m[2]
+ if((m=/^(\d+) more lamps open a new kind of call\.$/.exec(text)))return m[1]+' faroles más abren un nuevo tipo de llamado.'
+ if((m=/^Light today’s lamp · (\d+) talents \+ (\d+) coal$/.exec(text)))return 'Enciende el farol de hoy · '+m[1]+' talentos + '+m[2]+' de carbón'
+ if((m=/^Lamp (\d+) of (\d+) is lit\.$/.exec(text)))return 'Farol '+m[1]+' de '+m[2]+' encendido.'
+ if((m=/^Give again: (\d+) talents?$/.exec(text)))return 'Dar otra vez: '+m[1]+(m[1]==='1'?' talento':' talentos')
+ if((m=/^Need (\d+) more talents$/.exec(text)))return 'Faltan '+m[1]+' talentos'
+ if((m=/^Need (\d+) more coal$/.exec(text)))return 'Faltan '+m[1]+' de carbón'
+ if((m=/^Need (\d+) more$/.exec(text)))return 'Faltan '+m[1]
+ if((m=/^You need (\d+) more talents\.$/.exec(text)))return 'Necesitas '+m[1]+' talentos más.'
+ if((m=/^You need (\d+) more coal\.$/.exec(text)))return 'Necesitas '+m[1]+' de carbón más.'
  for(const sep of ['·','•']){
   const re=new RegExp('\\s+'+sep+'\\s+')
   if(re.test(text)){

@@ -422,7 +422,7 @@ export function create(ctx,options={}) {
   }
   save.money+=r.lastPrize
   ctx.coop?.teamScore?.('race', Math.max(10, 160 - Math.round(p.finish * 4)) + (4 - p.rank) * 15)
-  ctx.save()
+  ctx.callHook?.('race',1,{place:p.rank});ctx.save()
   for(let [j,f] of [392,493.88,587,783.99].entries())audio(f,f,.26,'triangle',j*.119,.09)
   if(isCouch()){
    if(couchTurn()===1){p1Time=p.finish;mode='couchpass';timer=0}

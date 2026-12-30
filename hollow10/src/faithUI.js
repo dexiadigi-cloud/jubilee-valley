@@ -19,6 +19,7 @@ import {artFor,drawCover} from './artImg.js'
 import {fruitState,fruitSummary} from './fruit.mjs'
 import {grownupRows,weekStory,WEEKS,printGrownupProgress,printCurriculumLesson,printFamilyRecap,printCertificate} from './grownups.js'
 import {tr} from './i18n.js'
+import {canGiveAgain,giveNeedAgain} from './calls.mjs'
 
 const HYMN_TITLES=['Amazing Grace','Holy, Holy, Holy','Come, Thou Fount of Every Blessing','What a Friend We Have in Jesus','It Is Well with My Soul','Praise God, from Whom All Blessings Flow','Jesus Loves Me','Joy to the World']
 const CARDS=[
@@ -292,9 +293,10 @@ function drawHub(ctx,c,W,H,hit,phone){
  const attended=f.lastWorshipDay===s.day
  const lord=isLordDay(s.day)
  const info=lord?(attended?'The Lord’s Day. You have worshiped today.':'The Lord’s Day. The bell is ringing.'):'The next Lord’s Day is in '+daysToLordDay(s.day)+' '+(daysToLordDay(s.day)===1?'day':'days')+'.'
- text(c,info,vp.x,vp.y+8,phone?22:22,phone?402:700,lord?pine:stone)
- const tw=phone?236:220,tx=vp.x+vp.w-tw,ty=vp.y-16
- btn(ctx,c,hit,tx,ty,tw,phone?50:44,'Town projects',()=>ctx.open('projects'),'secondary',phone?20:20)
+ text(c,info,vp.x,vp.y+8,phone?20:22,phone?320:700,lord?pine:stone)
+ const bh0=phone?50:44,by0=vp.y-16,bw0=phone?160:150
+ btn(ctx,c,hit,vp.x+vp.w-2*bw0-8,by0,bw0,bh0,'Valley lamps',()=>ctx.open('lamps'),'secondary',phone?18:19)
+ btn(ctx,c,hit,vp.x+vp.w-bw0,by0,bw0,bh0,'Town projects',()=>ctx.open('projects'),'secondary',phone?18:19)
  const bannerH=phone?64:58,bannerGap=phone?10:12
  const top=vp.y+(phone?48:38),avail=vp.h-(phone?48:38)-bannerH-bannerGap
  const cols=phone?2:5,gap=phone?12:14
@@ -569,8 +571,12 @@ function drawNeeds(ctx,c,W,H,hit,phone){
    text(c,String(i+1),x+cw/2,listY+26,20,cw-8,on?white:pine,'center')
    text(c,d?'Done':q.cost+'',x+cw/2,listY+49,16,cw-8,on?white:stone,'center','Body')
   })
-  if(done)btn(ctx,c,hit,vp.x,top+avail-64,vp.w,50,'Need met',()=>{},'quiet',21)
-  else{
+  const again=done&&canGiveAgain(s,n.id)
+  if(done&&!again)btn(ctx,c,hit,vp.x,top+avail-64,vp.w,50,'Need met',()=>{},'quiet',21)
+  else if(again){
+   const ok=s.money>=n.cost
+   btn(ctx,c,hit,vp.x,top+avail-64,vp.w,50,ok?'Give again: '+n.cost+' talents':'Need '+(n.cost-s.money)+' more talents',()=>againGift(ctx,s,n),ok?'primary':'secondary',21)
+  }else{
    const served=f.serve?.[n.id]===s.day
    btn(ctx,c,hit,vp.x,top+avail-120,vp.w,48,served?'Served today':'Serve: '+n.act,()=>{
     if(serveNeed(s,n.id)){ctx.save?.();ctx.jingle?.();ctx.toast?.(n.serve)}
@@ -589,12 +595,13 @@ function drawNeeds(ctx,c,W,H,hit,phone){
  const rowH=(vp.h-24-70)/5
  NEEDS.forEach((n,i)=>{
   const y=vp.y+30+i*rowH,cy=y+rowH/2,done=!!f.needs[n.id],over=hit(vp.x+8,y,300,rowH-4,()=>{ctx.modal.pos=i})
+  const again=done&&canGiveAgain(s,n.id)
   if(i===pos)rect(c,vp.x+8,y+2,vp.w-16,rowH-6,'#f4f8ef',18)
   surface(c,vp.x+20,cy-24,48,48,16,done?'#dff0e2':mint,0)
   emblem(c,n.kind,vp.x+44,cy,.66)
   text(c,n.title,vp.x+82,cy-12,26,430,ink)
   text(c,n.helper+'   ·   '+n.cost+' talents'+(done?'   ·   Given Day '+f.needs[n.id]:''),vp.x+82,cy+18,19,466,stone,'left','Body')
-  if(done)copy(c,n.done,vp.x+520,cy-28,470,58,18,pine)
+  if(done)copy(c,n.done,vp.x+520,cy-28,again?340:470,58,18,pine)
   else copy(c,n.desc,vp.x+520,cy-28,340,56,18,stone)
   if(!done){
    const ok=s.money>=n.cost,served=f.serve?.[n.id]===s.day
@@ -607,8 +614,19 @@ function drawNeeds(ctx,c,W,H,hit,phone){
     if(serveNeed(s,n.id)){ctx.save?.();ctx.jingle?.();ctx.toast?.(n.serve)}
     else ctx.toast?.('You already helped here today.')
    },served?'quiet':'secondary',17)
+  }else if(again){
+   const ok=s.money>=n.cost
+   btn(ctx,c,hit,vp.x+874,cy-18,196,36,ok?'Give again: '+n.cost+' talents':'Need '+(n.cost-s.money)+' more',()=>againGift(ctx,s,n),ok?'secondary':'quiet',17)
   }
  })
+}
+// A need that was met once may be met again after a few days. It never pays
+// cash; it gives thanks and lights the day's lamp.
+function againGift(ctx,s,n){
+ const r=giveNeedAgain(s,n.id)
+ if(r.ok){ctx.save?.();ctx.jingle?.();ctx.toast?.(r.light?'Another gift shared! A lamp is lit for today.':n.done)}
+ else if(r.reason==='funds')ctx.toast?.('You need '+r.short+' more talents.')
+ else ctx.toast?.('This need can be met again in a few days.')
 }
 function uPos(ctx){return ctx.modal.pos||0}
 
