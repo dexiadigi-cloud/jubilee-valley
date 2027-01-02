@@ -888,7 +888,7 @@ function installPhone(ctx,c,H,tap){
 function creditsPhone(ctx,c,H,tap){
  const x=40,w=640
  const blocks=[
-  ['Jubilee Valley','© 2026 Jeremiah Lee — Dexia Digi. An original Christian family game for ages 7 to 12.'],
+  ['Jubilee Valley™','© 2026 Jeremiah Lee — Dexia Digi. An original Christian family game for ages 7 to 12.'],
   ['Licence','The game code is under the MIT license (LICENSE). The art, music, story, names and icons are all rights reserved (LICENSE-ASSETS.md).'],
   ['Built on an open foundation','Based on Smoove Hollow by bonejohnson8, used under the MIT license. Source: github.com/bonejohnson8/smoove-hollow.'],
   ['What we keep','The walkable county, travel, saves, touch and gamepad input, the one-file build and the Web Audio synth. Our new art, text, story and hymn arrangements are ours.'],

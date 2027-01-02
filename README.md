@@ -34,7 +34,7 @@ parents, carers and teachers. The title screen has a **For parents** button
 **Share** and **Send feedback** buttons. **Send feedback** opens a card with
 dexiadigi@gmail.com, a **Copy email address** button and an **Open email app**
 button; nothing is sent unless someone sends it. The footer credit
-(**Jubilee Valley © 2026 Jeremiah Lee · Dexia Digi**) opens **Credits**,
+(**Jubilee Valley™ © 2026 Jeremiah Lee — Dexia Digi**) opens **Credits**,
 which leads with the owner's copyright, the code MIT note and the asset
 licence, then the Smoove Hollow (MIT) note.
 Drafts for inviting families and collecting parent feedback are in

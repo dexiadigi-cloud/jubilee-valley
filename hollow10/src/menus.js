@@ -476,7 +476,7 @@ function installHelp(ctx,c){
 function credits(ctx,c){
  frame(ctx,c,'Credits')
  surface(c,75,122,1130,494,28)
- text(c,'Jubilee Valley',110,174,31,600,ink)
+ text(c,'Jubilee Valley™',110,174,31,600,ink)
  copy(c,'© 2026 Jeremiah Lee — Dexia Digi. Original Christian family game, ages 7 to 12. Code MIT; art, music, story, names, icons: all rights reserved.',110,192,505,78,22,ink)
  text(c,'Built on an open foundation',110,290,25,500,pine)
  copy(c,'Based on Smoove Hollow by bonejohnson8, used under the MIT license. Source: github.com/bonejohnson8/smoove-hollow',110,312,505,84,21,stone)

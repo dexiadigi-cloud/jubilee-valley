@@ -296,7 +296,7 @@ export function arrival(ctx,c,mobile){
   mark(c,ctx.state.muted?'mute':'sound',655,65,43,white)
   tap(606,16,98,98,ctx.mute)
   const credHot=tap(90,H-40,540,44,()=>ctx.open('credits'))
-  txt(c,'Jubilee Valley © 2026 Jeremiah Lee · Dexia Digi',360,H-22,18,credHot?sun:'#fff7deb0')
+  txt(c,'Jubilee Valley™ © 2026 Jeremiah Lee — Dexia Digi',360,H-22,18,credHot?sun:'#fff7de')
   if(note&&performance.now()<noteUntil){
    c.save();c.font='24px Fat'
    const tw=min(660,c.measureText(tr(note)).width+54)
@@ -341,7 +341,7 @@ export function arrival(ctx,c,mobile){
   pill(c,134,658,196,44,22,help?'#ffdb83':'#141634ba','#fff4e839')
   txt(c,'How to play',134,659,20,help?ink:white)
   const credHot=ctx.button(40,684,470,34,()=>ctx.open('credits'))
-  txt(c,'Jubilee Valley © 2026 Jeremiah Lee · Dexia Digi',40,705,17,credHot?sun:'#fff7deb0','left','Body')
+  txt(c,'Jubilee Valley™ © 2026 Jeremiah Lee — Dexia Digi',40,705,17,credHot?sun:'#fff7de','left','Body')
   if(note&&performance.now()<noteUntil){
    c.save();c.font='23px Fat'
    const tw=min(640,c.measureText(tr(note)).width+48)

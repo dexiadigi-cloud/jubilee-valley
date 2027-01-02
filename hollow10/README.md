@@ -43,7 +43,7 @@ Phones get a touch layout in portrait and landscape.
 picture cards. Each one plays a single stop with a temporary journal, so a real
 save is never touched. **Radio** (R) plays the hymns. **Load save file** reads a
 saved journal. **Credits** opens the credits and licence notes. The title
-screen footer shows the owner's credit (**Jubilee Valley © 2026 Jeremiah Lee ·
+screen footer shows the owner's credit (**Jubilee Valley™ © 2026 Jeremiah Lee —
 Dexia Digi**); click it or **Credits** to see the code MIT note, the asset
 licence (all rights reserved) and the Smoove Hollow (MIT) foundation note. **How to play** opens the controls for this device (a button
 switches between computer and phone help). **Character: Boy ›** opens the

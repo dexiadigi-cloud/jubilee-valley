@@ -861,8 +861,8 @@ need a guide to the fun things in the valley.
   (`mailto:` with the subject “Jubilee Valley feedback”, with a fallback hint).
   The card repeats the parent guidance: no child name, age or school; nothing
   is sent unless someone sends it; the game collects no data.
-- **Title credit and Credits card.** Wide footer: **Jubilee Valley © 2026
-  Jeremiah Lee · Dexia Digi · MIT** (phone shows the same line at the bottom).
+- **Title credit and Credits card.** Wide footer: **Jubilee Valley™ © 2026
+  Jeremiah Lee — Dexia Digi** (phone shows the same line at the bottom).
   Tapping it opens **Credits**, which now leads with the owner's copyright and
   “An original Christian family game” line, then **Built on an open
   foundation**: “Based on Smoove Hollow by bonejohnson8, used under the MIT
@@ -935,7 +935,7 @@ need a guide to the fun things in the valley.
   `hollow10/README.md`, the wide and phone credits cards and the read-aloud
   credits text say: code MIT; art, music, story, names and icons all rights
   reserved. The title footer line drops “· MIT” and now reads **Jubilee
-  Valley © 2026 Jeremiah Lee · Dexia Digi** (wide and phone).
+  Valley™ © 2026 Jeremiah Lee — Dexia Digi** (wide and phone).
 - **Earlier copies.** Copies published before 26 December 2026 were under the
   MIT licence (all files) and stay under it. The public repo history keeps that
   old licence; the split applies from this commit on.
